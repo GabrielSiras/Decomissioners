@@ -1,0 +1,407 @@
+[gd_scene format=3 uid="uid://vng61uo6vtwf"]
+
+[ext_resource type="Script" uid="uid://54trfskcn60v" path="res://scripts/Terrain/level.gd" id="1_pq7t0"]
+[ext_resource type="PackedScene" uid="uid://msr581mrgwu6" path="res://scenes/Enemies/EnemySpawner.tscn" id="2_jbkpq"]
+[ext_resource type="PackedScene" uid="uid://egwkrxmeo21s" path="res://scenes/Terrain/TerrainManager.tscn" id="4_lk5vo"]
+[ext_resource type="PackedScene" uid="uid://ctyvfr2vuoihj" path="res://scenes/Enemies/RangedEnemies/AAA/AAA.tscn" id="4_psyym"]
+[ext_resource type="PackedScene" uid="uid://dtoiyc323yjph" path="res://scenes/Terrain/Chunks/Desolation/Desolation1.tscn" id="5_c2utl"]
+[ext_resource type="PackedScene" uid="uid://bryue4otwuemu" path="res://scenes/Terrain/Chunks/Desolation/Desolation2.tscn" id="6_nf74q"]
+[ext_resource type="PackedScene" uid="uid://bhcxxqqp3c2pf" path="res://scenes/Terrain/Chunks/ScrapYard/ScrapYard1.tscn" id="7_cfo0y"]
+[ext_resource type="PackedScene" uid="uid://csegy22m2fdi8" path="res://scenes/Terrain/Chunks/Desolation/Desolation3.tscn" id="7_p5a3g"]
+[ext_resource type="PackedScene" uid="uid://cxvllm15kpea" path="res://scenes/Terrain/Chunks/Desolation/Desolation4.tscn" id="8_fwa77"]
+[ext_resource type="PackedScene" uid="uid://clo1skfkq2gfr" path="res://scenes/Terrain/Chunks/ScrapYard/ScrapYard2.tscn" id="8_wnku8"]
+[ext_resource type="PackedScene" uid="uid://dks1v21r0m6w6" path="res://scenes/Terrain/Chunks/Factory/Factory1.tscn" id="9_y57mh"]
+[ext_resource type="PackedScene" uid="uid://knbsvydvyrn3" path="res://scenes/Terrain/Chunks/Factory/Factory2.tscn" id="10_kfrn8"]
+[ext_resource type="Script" uid="uid://bqljmeua3bmn" path="res://scripts/UI-UX/UI/OverlayButton.gd" id="11_76gdi"]
+[ext_resource type="PackedScene" uid="uid://bqyjiu7fk0j5q" path="res://scenes/UI-UX/UI/MetalAmount.tscn" id="12_r4jqy"]
+[ext_resource type="PackedScene" uid="uid://bvuisrwp77067" path="res://scenes/UI-UX/UI/MENUs/DefeatMenu.tscn" id="13_katy8"]
+[ext_resource type="PackedScene" uid="uid://cwu4wqhcnkcuj" path="res://scenes/UI-UX/UI/SpeedLever.tscn" id="14_2c17n"]
+[ext_resource type="Theme" uid="uid://cishgontb2yga" path="res://assets/UI/themes/main_theme.tres" id="15_fcadh"]
+[ext_resource type="PackedScene" uid="uid://ctf6nkrlj66ni" path="res://scenes/VFX/BreakSparksVFX.tscn" id="15_gwoqk"]
+[ext_resource type="Texture2D" uid="uid://ce0a578cfifiq" path="res://assets/Icons/SETTINGS.png" id="16_30ag5"]
+[ext_resource type="PackedScene" uid="uid://csfvqmwgcoymq" path="res://scenes/UI-UX/UI/TrainProgressBar.tscn" id="16_tjiw4"]
+[ext_resource type="PackedScene" uid="uid://7vml8gkbdtrb" path="res://scenes/UI-UX/UI/MENUs/BuildMenuUI.tscn" id="17_q5vav"]
+[ext_resource type="PackedScene" uid="uid://bnhwjmce2un5i" path="res://scenes/UI-UX/UI/MENUs/DemolishingMenuUI.tscn" id="22_hol7q"]
+[ext_resource type="Script" uid="uid://dq8gqvsd8dy4l" path="res://scripts/UI-UX/UI/ThreatIndicators.gd" id="23_wp6cn"]
+[ext_resource type="PackedScene" uid="uid://d0e5brxkmnx60" path="res://scenes/UI-UX/UI/ThreatIndicator.tscn" id="24_i4rk0"]
+[ext_resource type="Script" uid="uid://hyimrqv45s4t" path="res://scripts/UI-UX/UI/LatchCounter.gd" id="25_hfpxy"]
+[ext_resource type="PackedScene" uid="uid://rbte6nqh348f" path="res://scenes/Player/Skills/Bombardment/BombardmentSkillButton.tscn" id="26_6mika"]
+[ext_resource type="Script" uid="uid://dso8mes67pgwk" path="res://scripts/UI-UX/LoadingSpinner.gd" id="26_dmijq"]
+[ext_resource type="Script" uid="uid://dol2c1fb8x4ju" path="res://scripts/UI-UX/UI/CheckpointIndicator.gd" id="26_wdl3e"]
+[ext_resource type="PackedScene" uid="uid://d3ap83csv51de" path="res://scenes/Player/Skills/SuperCharge/SuperChargeSkillButton.tscn" id="27_lkv17"]
+[ext_resource type="PackedScene" uid="uid://d3x5pnba5lgn7" path="res://scenes/Player/Skills/SuperCharge/SuperCharge.tscn" id="28_nm60t"]
+[ext_resource type="PackedScene" uid="uid://bo42gfpujkmpc" path="res://scenes/Player/Skills/BlackPitch/BlackPitchSkillButton.tscn" id="29_6srba"]
+[ext_resource type="PackedScene" uid="uid://cika3a8mjdsiv" path="res://scenes/Player/Train/Train.tscn" id="30_rxryt"]
+[ext_resource type="PackedScene" uid="uid://b6kis3qguxedq" path="res://scenes/Player/Wagon/Wagon.tscn" id="31_jys65"]
+[ext_resource type="PackedScene" uid="uid://ccxbyhm6vro5u" path="res://scenes/Player/GameCamera.tscn" id="32_arkqm"]
+[ext_resource type="PackedScene" uid="uid://bboslj3bs8gj8" path="res://scenes/Player/Skills/Repair/RepairSkillButton.tscn" id="32_isk48"]
+[ext_resource type="Script" uid="uid://v4lwcwcnu7dg" path="res://scripts/VFX/VFXPrewarmer.gd" id="34_0hpgq"]
+[ext_resource type="Theme" uid="uid://u17ymhp7hkpl" path="res://assets/UI/themes/accent_theme.tres" id="34_5vti6"]
+[ext_resource type="PackedScene" uid="uid://x2uj51mwckp5" path="res://scenes/VFX/ExplosionVFX.tscn" id="35_rj7dc"]
+[ext_resource type="PackedScene" uid="uid://bmim5hpyj0ca1" path="res://scenes/VFX/ExplosionVFXArtillery.tscn" id="36_d5ctu"]
+[ext_resource type="PackedScene" uid="uid://ca821bnynwdh4" path="res://scenes/VFX/FlamethrowerVFX.tscn" id="37_bd1e1"]
+[ext_resource type="PackedScene" uid="uid://cg4kvaldnrav4" path="res://scenes/VFX/OverchargeVFX.tscn" id="38_tqg33"]
+[ext_resource type="FontFile" uid="uid://dqwk8wrul1clt" path="res://assets/UI/fonts/cnrgn_army/CNRGN-Army.ttf" id="39_82npn"]
+[ext_resource type="PackedScene" uid="uid://be8hg483hedqw" path="res://scenes/VFX/PitchPuddleLeft.tscn" id="39_atckt"]
+[ext_resource type="PackedScene" uid="uid://c5qxjkarg4st8" path="res://scenes/VFX/PreassureBlastVFX.tscn" id="41_l64dw"]
+[ext_resource type="PackedScene" uid="uid://b4skynkois6f4" path="res://scenes/Terrain/Gate.tscn" id="49_82npn"]
+[ext_resource type="AudioStream" uid="uid://ma7spr0eraxc" path="res://assets/audios/SFX/UI/MetalClick/MetalClick.wav" id="49_gahfb"]
+[ext_resource type="PackedScene" uid="uid://cbfcat6wbb5fg" path="res://scenes/Player/PreGame.tscn" id="49_psyym"]
+
+[sub_resource type="Environment" id="Environment_gahfb"]
+background_mode = 2
+adjustment_enabled = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i5cg6"]
+content_margin_left = 10.0
+content_margin_top = 15.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+bg_color = Color(0.16606972, 0.19702041, 0.20826784, 1)
+border_width_top = 8
+border_color = Color(0.3665946, 0.3665946, 0.36659458, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 1
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+shadow_color = Color(0, 0, 0, 0.49411765)
+shadow_size = 10
+shadow_offset = Vector2(0, 5.01)
+
+[node name="Level01" type="Node3D" unique_id=95222864]
+script = ExtResource("1_pq7t0")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1849166497]
+environment = SubResource("Environment_gahfb")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1922942967]
+transform = Transform3D(0.8094875, 0.486239, -0.32909223, -0.26549438, 0.8030615, 0.5334839, 0.52368194, -0.34447643, 0.77916193, -9.201277, 6.2298336, 7.848317)
+light_color = Color(0.9999998, 0.966808, 0.94644755, 1)
+shadow_enabled = true
+shadow_opacity = 0.4
+shadow_blur = 1.594
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=871855635]
+transform = Transform3D(0.809017, -0.48672166, 0.32953534, 0, 0.560639, 0.8280603, -0.58778524, -0.6699149, 0.4535665, 0, 6.2298336, 0)
+light_energy = 0.2
+
+[node name="EnemySpawner" parent="." unique_id=456115132 node_paths=PackedStringArray("terrain_manager", "main_target") instance=ExtResource("2_jbkpq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6493196, 1.251749, 0.36621284)
+terrain_manager = NodePath("../TerrainManager")
+main_target = NodePath("../Player/TrainHead")
+
+[node name="DestinationPoint" type="Marker3D" parent="." unique_id=949491284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1520)
+
+[node name="Gates" type="Node3D" parent="." unique_id=2105039346]
+
+[node name="Gate1" parent="Gates" unique_id=447877670 groups=["Level Gates"] instance=ExtResource("49_82npn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -300)
+
+[node name="Gate2" parent="Gates" unique_id=1653258142 groups=["Level Gates"] instance=ExtResource("49_82npn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -800)
+
+[node name="Gate3" parent="Gates" unique_id=1062378282 groups=["Level Gates"] instance=ExtResource("49_82npn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, -1500)
+
+[node name="AAA3" parent="Gates/Gate3" unique_id=1493974122 instance=ExtResource("4_psyym")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0, -4.5000014)
+
+[node name="AAA4" parent="Gates/Gate3" unique_id=2069015465 instance=ExtResource("4_psyym")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0, 4.4999986)
+
+[node name="TerrainManager" parent="." unique_id=1209588191 node_paths=PackedStringArray("train", "destination_node") instance=ExtResource("4_lk5vo")]
+train = NodePath("../Player/TrainHead")
+destination_node = NodePath("../DestinationPoint")
+desolation_scenes = Array[PackedScene]([ExtResource("5_c2utl"), ExtResource("6_nf74q"), ExtResource("7_p5a3g"), ExtResource("8_fwa77")])
+scrap_scenes = Array[PackedScene]([ExtResource("7_cfo0y"), ExtResource("8_wnku8")])
+factory_scenes = Array[PackedScene]([ExtResource("9_y57mh"), ExtResource("10_kfrn8")])
+
+[node name="HealthBarsLayer" type="CanvasLayer" parent="." unique_id=1059687408 groups=["hide_on_end"]]
+
+[node name="HBoxContainer" type="Control" parent="HealthBarsLayer" unique_id=434984801]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Skills" type="CanvasLayer" parent="." unique_id=799799759 groups=["hide_on_end"]]
+
+[node name="GridContainer" type="HBoxContainer" parent="Skills" unique_id=1753196942]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -200.0
+offset_right = 230.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 30
+
+[node name="BombardmentSkillButton" parent="Skills/GridContainer" unique_id=246414351 instance=ExtResource("26_6mika")]
+layout_mode = 2
+size_flags_horizontal = 10
+toggle_mode = true
+
+[node name="RepairSkillButton" parent="Skills/GridContainer" unique_id=1594728693 instance=ExtResource("32_isk48")]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 4
+toggle_mode = true
+
+[node name="SuperChargeSkillButton" parent="Skills/GridContainer" unique_id=834700005 node_paths=PackedStringArray("train") instance=ExtResource("27_lkv17")]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 6
+toggle_mode = true
+supercharge_skill_scene = ExtResource("28_nm60t")
+train = NodePath("../../../Player/TrainHead")
+
+[node name="BlackPitchSkillButton" parent="Skills/GridContainer" unique_id=66681180 instance=ExtResource("29_6srba")]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 6
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1368257838 groups=["hide_on_end"]]
+
+[node name="SettingsButton" type="Button" parent="HUD" unique_id=130005508]
+custom_minimum_size = Vector2(80, 80)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -105.0
+offset_top = 20.0
+offset_right = -25.0
+offset_bottom = 100.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_i5cg6")
+icon = ExtResource("16_30ag5")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("11_76gdi")
+
+[node name="MetalAmount" parent="HUD" unique_id=1226120583 node_paths=PackedStringArray("metal_manager") instance=ExtResource("12_r4jqy")]
+offset_left = 15.0
+offset_top = 9.0
+offset_right = 118.0
+offset_bottom = 82.0
+metal_manager = NodePath(".")
+
+[node name="DefeatMenu" parent="HUD" unique_id=501164214 instance=ExtResource("13_katy8")]
+
+[node name="SpeedLever" parent="HUD" unique_id=425152856 groups=["hide_on_end"] instance=ExtResource("14_2c17n")]
+ui_brake_vfx_scene = ExtResource("15_gwoqk")
+
+[node name="TrainProgressBar" parent="HUD" unique_id=1161455226 groups=["hide_on_end"] instance=ExtResource("16_tjiw4")]
+offset = Vector2(0, -80)
+transform = Transform2D(1, 0, 0, 1, 0, -80)
+
+[node name="BuildMenuUI" parent="HUD" unique_id=1796876524 node_paths=PackedStringArray("train") instance=ExtResource("17_q5vav")]
+offset_left = 3.0
+offset_right = 3.0
+train = NodePath("../../Player/TrainHead")
+
+[node name="DemolishingMenuUI" parent="HUD" unique_id=1660696465 node_paths=PackedStringArray("train") instance=ExtResource("22_hol7q")]
+train = NodePath("../../Player/TrainHead")
+
+[node name="ThreatIndicators" type="Control" parent="HUD" unique_id=878018071 node_paths=PackedStringArray("train")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("23_wp6cn")
+indicator_scene = ExtResource("24_i4rk0")
+train = NodePath("../../Player/TrainHead")
+
+[node name="LatchCounter" type="Control" parent="HUD" unique_id=1380240331 node_paths=PackedStringArray("content", "count_label")]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -104.0
+offset_top = -460.0
+offset_right = -64.0
+offset_bottom = -420.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("15_fcadh")
+script = ExtResource("25_hfpxy")
+content = NodePath("Content")
+count_label = NodePath("Content/CountLabel")
+
+[node name="Content" type="HBoxContainer" parent="HUD/LatchCounter" unique_id=1871548910]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="XLabel" type="Label" parent="HUD/LatchCounter/Content" unique_id=1294614373]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_outline_size = 10
+theme_override_font_sizes/font_size = 60
+text = "x"
+
+[node name="CountLabel" type="Label" parent="HUD/LatchCounter/Content" unique_id=360693644]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6117647, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 60
+text = "1"
+
+[node name="PregameButtons" type="VBoxContainer" parent="HUD" unique_id=1211917317]
+z_index = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -125.0
+offset_top = -365.0
+offset_right = 125.0
+offset_bottom = -105.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 30
+
+[node name="StartButton" type="Button" parent="HUD/PregameButtons" unique_id=102632989 groups=["hide_on_end"]]
+custom_minimum_size = Vector2(250, 140)
+layout_mode = 2
+size_flags_horizontal = 6
+theme = ExtResource("34_5vti6")
+theme_override_font_sizes/font_size = 80
+text = "START"
+metadata/_edit_use_anchors_ = true
+
+[node name="ResearchButton" type="Button" parent="HUD/PregameButtons" unique_id=1569948692 groups=["hide_on_end"]]
+custom_minimum_size = Vector2(200, 90)
+layout_mode = 2
+size_flags_horizontal = 6
+theme = ExtResource("15_fcadh")
+theme_override_font_sizes/font_size = 50
+text = "RESEARCH"
+metadata/_edit_use_anchors_ = true
+
+[node name="CheckpointIndicator" type="Control" parent="HUD" unique_id=1861604919 node_paths=PackedStringArray("spinner", "label") groups=["hide_on_end"]]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("26_wdl3e")
+spinner = NodePath("VBoxContainer/LoadingSpinner")
+label = NodePath("VBoxContainer/Label")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/CheckpointIndicator" unique_id=2138982772]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = 128.0
+offset_right = 35.0
+offset_bottom = 245.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoadingSpinner" type="Control" parent="HUD/CheckpointIndicator/VBoxContainer" unique_id=1165705186]
+custom_minimum_size = Vector2(70, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("26_dmijq")
+metadata/_custom_type_script = "uid://dso8mes67pgwk"
+
+[node name="Label" type="Label" parent="HUD/CheckpointIndicator/VBoxContainer" unique_id=258314849]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.972549, 0.28235295, 0.14117648, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("39_82npn")
+theme_override_font_sizes/font_size = 80
+horizontal_alignment = 1
+
+[node name="Player" type="Node3D" parent="." unique_id=163302227]
+
+[node name="TrainHead" parent="Player" unique_id=423923195 node_paths=PackedStringArray("checkpoint_indicator", "defeat_menu", "speed_lever", "progress_bar", "destination_node", "level_spawner", "pre_game_controller") instance=ExtResource("30_rxryt")]
+current_armor = 0
+checkpoint_indicator = NodePath("../../HUD/CheckpointIndicator")
+gate_wait_time = 5.0
+defeat_menu = NodePath("../../HUD/DefeatMenu")
+speed_lever = NodePath("../../HUD/SpeedLever")
+progress_bar = NodePath("../../HUD/TrainProgressBar")
+destination_node = NodePath("../../DestinationPoint")
+metal_capacity = 5000
+starting_metal = 150
+level_spawner = NodePath("../../EnemySpawner")
+pre_game_controller = NodePath("../../PreGame")
+wagon_scene = ExtResource("31_jys65")
+
+[node name="Wagon1" parent="Player/TrainHead" unique_id=659263558 instance=ExtResource("31_jys65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.084, 4.2603464)
+
+[node name="GameCamera" parent="Player" unique_id=1770089720 node_paths=PackedStringArray("target") instance=ExtResource("32_arkqm")]
+transform = Transform3D(0.99991435, 0.013089597, -1.0106151e-05, 0, 0.0007720748, 0.9999997, 0.013089601, -0.99991405, 0.0007720087, 0.048, 22, 4.264)
+v_offset = -6.0
+target = NodePath("../TrainHead")
+
+[node name="VFXPrewarmer" type="Node3D" parent="." unique_id=503405006]
+script = ExtResource("34_0hpgq")
+vfx_scenes = Array[PackedScene]([ExtResource("15_gwoqk"), ExtResource("35_rj7dc"), ExtResource("36_d5ctu"), ExtResource("37_bd1e1"), ExtResource("38_tqg33"), ExtResource("39_atckt"), ExtResource("41_l64dw")])
+
+[node name="MetalClick" type="AudioStreamPlayer" parent="." unique_id=562471451]
+stream = ExtResource("49_gahfb")
+
+[node name="PreGame" parent="." unique_id=493743797 node_paths=PackedStringArray("train", "spawner", "speed_lever", "start_button", "research_button", "pregame_buttons_box", "click_sound") instance=ExtResource("49_psyym")]
+train = NodePath("../Player/TrainHead")
+spawner = NodePath("../EnemySpawner")
+speed_lever = NodePath("../HUD/SpeedLever")
+start_button = NodePath("../HUD/PregameButtons/StartButton")
+research_button = NodePath("../HUD/PregameButtons/ResearchButton")
+pregame_buttons_box = NodePath("../HUD/PregameButtons")
+click_sound = NodePath("../MetalClick")
+initial_speed_factor = 0.5
+skip_if_checkpoint = false
+
+[connection signal="pressed" from="HUD/SettingsButton" to="HUD/SettingsButton" method="_on_button_pressed"]

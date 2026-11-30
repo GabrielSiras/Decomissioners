@@ -11,6 +11,7 @@
 [ext_resource type="LabelSettings" uid="uid://6t6h7iy5achu" path="res://assets/UI/labels/title_label.tres" id="6_mrldo"]
 [ext_resource type="Theme" uid="uid://u17ymhp7hkpl" path="res://assets/UI/themes/accent_theme.tres" id="7_huahg"]
 [ext_resource type="LabelSettings" uid="uid://d0yf8g7u342ts" path="res://assets/UI/labels/header_label.tres" id="11_tvy5f"]
+[ext_resource type="AudioStream" uid="uid://b0q2qb2g6dnak" path="res://assets/audios/Musics/MainMenu/background-main-menu.mp3" id="12_6b1re"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i5cg6"]
 content_margin_left = 10.0
@@ -61,6 +62,7 @@ theme = ExtResource("1_2qtn0")
 script = ExtResource("1_vnlg1")
 start_button = NodePath("VBoxContainer/VBoxContainer/ContinueButton")
 credits_overlay = ExtResource("4_2qtn0")
+menu_music = ExtResource("12_6b1re")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=744933551]
 layout_mode = 1
@@ -250,6 +252,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 60
 text = "YES"
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1638506370]
+process_mode = 3
+stream = ExtResource("12_6b1re")
+bus = &"Music"
 
 [connection signal="pressed" from="VBoxContainer/SettingsButton" to="VBoxContainer/SettingsButton" method="_on_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/ContinueButton" to="." method="_on_start_button_pressed"]

@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://cbd3pgy2kro8s"]
 
-[ext_resource type="Script" uid="uid://54trfskcn60v" path="res://scripts/Terrain/level.gd" id="1_0433l"]
+[ext_resource type="Script" uid="uid://davhmslkukc2w" path="res://scripts/Levels/Level02.gd" id="1_4eeij"]
+[ext_resource type="AudioStream" uid="uid://b6owvouuuuc3i" path="res://assets/audios/Musics/Levels/Level02/phase2.1.mp3" id="2_s2cw1"]
 [ext_resource type="PackedScene" uid="uid://msr581mrgwu6" path="res://scenes/Enemies/EnemySpawner.tscn" id="2_ws2j5"]
+[ext_resource type="AudioStream" uid="uid://cfb01qlibev3g" path="res://assets/audios/Musics/Levels/Level02/phase2.2.mp3" id="3_tgc2u"]
 [ext_resource type="PackedScene" uid="uid://egwkrxmeo21s" path="res://scenes/Terrain/TerrainManager.tscn" id="4_b5lsf"]
 [ext_resource type="PackedScene" uid="uid://b4skynkois6f4" path="res://scenes/Terrain/Gate.tscn" id="4_lbboi"]
+[ext_resource type="AudioStream" uid="uid://c6lptpoafg2lf" path="res://assets/audios/Musics/Levels/Level02/phase2.3.mp3" id="4_xegjb"]
 [ext_resource type="PackedScene" uid="uid://dtoiyc323yjph" path="res://scenes/Terrain/Chunks/Desolation/Desolation1.tscn" id="5_0b68w"]
 [ext_resource type="PackedScene" uid="uid://ctyvfr2vuoihj" path="res://scenes/Enemies/RangedEnemies/AAA/AAA.tscn" id="5_tgc2u"]
 [ext_resource type="PackedScene" uid="uid://bryue4otwuemu" path="res://scenes/Terrain/Chunks/Desolation/Desolation2.tscn" id="6_ihiu8"]
@@ -165,7 +168,8 @@ _bundled = {
 }
 
 [node name="Level02" type="Node3D" unique_id=95222864]
-script = ExtResource("1_0433l")
+script = ExtResource("1_4eeij")
+phase_tracks = Array[AudioStream]([ExtResource("2_s2cw1"), ExtResource("3_tgc2u"), ExtResource("4_xegjb")])
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1242190389]
 environment = SubResource("Environment_lbboi")

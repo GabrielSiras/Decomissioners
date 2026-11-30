@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://ct4xfmlm2dtrr" path="res://assets/Icons/Blast.png" id="16_5upic"]
 [ext_resource type="Texture2D" uid="uid://c17h6xvrchaof" path="res://assets/Icons/Inc.png" id="17_q47jx"]
 [ext_resource type="FontFile" uid="uid://doiekhxatgbyw" path="res://assets/UI/fonts/roboto/Roboto-Regular.ttf" id="21_8fihh"]
+[ext_resource type="AudioStream" uid="uid://bx14y21m2inok" path="res://assets/audios/Musics/MainMenu/background-main-menu.mp3" id="26_mkvk5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_di7yt"]
 bg_color = Color(0.2627451, 0.30588236, 0.32156864, 1)
@@ -127,6 +128,7 @@ supercharge_button = NodePath("MarginContainer/VBoxContainer/SkillUpgrades/Panel
 blast_button = NodePath("MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer/Blast/BlastButton")
 pitch_button = NodePath("MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer/Pitch/PitchButton")
 incendiary_button = NodePath("MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer/Incendiary/IncendiaryButton")
+menu_music = ExtResource("26_mkvk5")
 
 [node name="BG" type="Panel" parent="." unique_id=2022266626]
 layout_mode = 1
@@ -1262,6 +1264,11 @@ label_settings = ExtResource("8_6jw50")
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1202676682]
+process_mode = 3
+stream = ExtResource("26_mkvk5")
+bus = &"Music"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/RailmapButton" to="." method="_on_railmap_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

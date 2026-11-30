@@ -6,6 +6,7 @@
 [ext_resource type="LabelSettings" uid="uid://d0yf8g7u342ts" path="res://assets/UI/labels/header_label.tres" id="3_v4qmk"]
 [ext_resource type="Texture2D" uid="uid://d36ssnahnja6o" path="res://assets/Icons/upgrade.png" id="4_am2aq"]
 [ext_resource type="Texture2D" uid="uid://d0647wsi7h6r0" path="res://assets/Icons/MENU.png" id="5_o4jfh"]
+[ext_resource type="AudioStream" uid="uid://bx14y21m2inok" path="res://assets/audios/Musics/MainMenu/background-main-menu.mp3" id="7_o4jfh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o4jfh"]
 bg_color = Color(0.2627451, 0.30588236, 0.32156864, 1)
@@ -73,6 +74,7 @@ wastes_button = NodePath("ColorRect/MarginContainer/VBoxContainer2/PanelContaine
 factory_panel = NodePath("ColorRect/MarginContainer/VBoxContainer2/PanelContainer/FactoryPanel")
 junkyard_panel = NodePath("ColorRect/MarginContainer/VBoxContainer2/PanelContainer/JunkyardPanel")
 wastes_panel = NodePath("ColorRect/MarginContainer/VBoxContainer2/PanelContainer/WastesPanel")
+menu_music = ExtResource("7_o4jfh")
 
 [node name="ColorRect" type="Panel" parent="." unique_id=744420695]
 layout_mode = 1
@@ -275,6 +277,11 @@ bus = &"SFX"
 
 [node name="StartTimer" type="Timer" parent="." unique_id=1366867189]
 wait_time = 0.3
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1113113698]
+process_mode = 3
+stream = ExtResource("7_o4jfh")
+bus = &"Music"
 
 [connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer2/HBoxContainer/ResearchButton" to="." method="_on_research_button_pressed"]
 [connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer2/HBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]

@@ -19,7 +19,7 @@ extends Control
 
 @onready var metal_click: AudioStreamPlayer = $MetalClick
 @onready var start_timer: Timer = $StartTimer
-
+@export var menu_music: AudioStream
 var is_changing: bool = false
 
 const SOCKET_GROUPS := {
@@ -56,6 +56,9 @@ const UPGRADE_INFO := {
 }
 
 func _ready() -> void:
+	if menu_music != null:
+		MusicManager.play_track(menu_music)
+	
 	points_label.text = str(UpgradeManager.research_points)
 	
 	if GameProgress.is_unlocked("level02"):

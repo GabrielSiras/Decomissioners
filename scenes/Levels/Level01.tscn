@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://vng61uo6vtwf"]
 
-[ext_resource type="Script" uid="uid://54trfskcn60v" path="res://scripts/Terrain/level.gd" id="1_pq7t0"]
+[ext_resource type="Script" uid="uid://ct1qlr1vwjsyr" path="res://scripts/Levels/Level01.gd" id="1_p5a3g"]
 [ext_resource type="PackedScene" uid="uid://msr581mrgwu6" path="res://scenes/Enemies/EnemySpawner.tscn" id="2_jbkpq"]
+[ext_resource type="AudioStream" uid="uid://dmjml085k1mgn" path="res://assets/audios/Musics/Levels/Level01/phase1.1.mp3" id="2_psyym"]
+[ext_resource type="AudioStream" uid="uid://br5qg6wkwjj2j" path="res://assets/audios/Musics/Levels/Level01/phase1.2.mp3" id="3_82npn"]
+[ext_resource type="AudioStream" uid="uid://jldyl07eankv" path="res://assets/audios/Musics/Levels/Level01/phase1.3.mp3" id="4_lfkq7"]
 [ext_resource type="PackedScene" uid="uid://egwkrxmeo21s" path="res://scenes/Terrain/TerrainManager.tscn" id="4_lk5vo"]
 [ext_resource type="PackedScene" uid="uid://ctyvfr2vuoihj" path="res://scenes/Enemies/RangedEnemies/AAA/AAA.tscn" id="4_psyym"]
 [ext_resource type="PackedScene" uid="uid://dtoiyc323yjph" path="res://scenes/Terrain/Chunks/Desolation/Desolation1.tscn" id="5_c2utl"]
@@ -74,7 +77,8 @@ shadow_size = 10
 shadow_offset = Vector2(0, 5.01)
 
 [node name="Level01" type="Node3D" unique_id=95222864]
-script = ExtResource("1_pq7t0")
+script = ExtResource("1_p5a3g")
+phase_tracks = Array[AudioStream]([ExtResource("2_psyym"), ExtResource("3_82npn"), ExtResource("4_lfkq7")])
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1849166497]
 environment = SubResource("Environment_gahfb")

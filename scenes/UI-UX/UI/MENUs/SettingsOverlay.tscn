@@ -163,8 +163,9 @@ size_flags_stretch_ratio = 1.75
 max_value = 1.0
 step = 0.05
 value = 1.0
-editable = false
 scrollable = false
+script = ExtResource("2_n3ybm")
+bus_name = "Music"
 
 [node name="ExitBox" type="HBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=663082822]
 visible = false
@@ -188,3 +189,4 @@ text = "QUIT"
 script = ExtResource("3_7ixq3")
 
 [connection signal="value_changed" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/EffectsContainer/EffectsSlider" to="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/EffectsContainer/EffectsSlider" method="_on_volume_changed"]
+[connection signal="value_changed" from="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/MusicContainer/MusicSlider" to="MarginContainer/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/MarginContainer/VBoxContainer/MusicContainer/MusicSlider" method="_on_value_changed"]

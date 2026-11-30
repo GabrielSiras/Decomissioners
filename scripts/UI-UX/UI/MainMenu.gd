@@ -7,6 +7,7 @@ extends Control
 @export var random_pitch: bool = true
 
 @onready var metal_click: AudioStreamPlayer = $MetalClick
+@export var menu_music: AudioStream
 @onready var start_timer: Timer = $StartTimer
 @onready var erase_confirmation_box: CanvasLayer = $EraseConfirmation
 @export var default_level_path: String = "res://scenes/Levels/Level01.tscn"
@@ -19,6 +20,8 @@ extends Control
 var is_changing: bool = false
 
 func _ready() -> void:
+	if menu_music != null:
+		MusicManager.play_track(menu_music)
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_refresh_continue_button()

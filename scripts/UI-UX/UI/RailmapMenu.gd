@@ -16,9 +16,13 @@ extends Control
 @export var junkyard_panel: PanelContainer
 @export var wastes_panel: PanelContainer
 
+@export var menu_music: AudioStream
 var is_changing: bool = false
 
 func _ready() -> void:
+	if menu_music != null:
+		MusicManager.play_track(menu_music)
+	
 	#factory_button.toggled.connect(_on_biome_button_toggled.bind(factory_panel))
 	#junkyard_button.toggled.connect(_on_biome_button_toggled.bind(junkyard_panel))
 	#wastes_button.toggled.connect(_on_biome_button_toggled.bind(wastes_panel))
