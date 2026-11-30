@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cbd3pgy2kro8s"]
 
-[ext_resource type="Script" uid="uid://54trfskcn60v" path="res://scripts/Terrain/Devroom.gd" id="1_0433l"]
+[ext_resource type="Script" uid="uid://54trfskcn60v" path="res://scripts/Terrain/level.gd" id="1_0433l"]
 [ext_resource type="PackedScene" uid="uid://msr581mrgwu6" path="res://scenes/Enemies/EnemySpawner.tscn" id="2_ws2j5"]
 [ext_resource type="PackedScene" uid="uid://egwkrxmeo21s" path="res://scenes/Terrain/TerrainManager.tscn" id="4_b5lsf"]
 [ext_resource type="PackedScene" uid="uid://b4skynkois6f4" path="res://scenes/Terrain/Gate.tscn" id="4_lbboi"]
@@ -19,10 +19,6 @@
 [ext_resource type="PackedScene" uid="uid://ctf6nkrlj66ni" path="res://scenes/VFX/BreakSparksVFX.tscn" id="15_27jnu"]
 [ext_resource type="PackedScene" uid="uid://csfvqmwgcoymq" path="res://scenes/UI-UX/UI/TrainProgressBar.tscn" id="16_kpgry"]
 [ext_resource type="PackedScene" uid="uid://7vml8gkbdtrb" path="res://scenes/UI-UX/UI/MENUs/BuildMenuUI.tscn" id="17_5a0y6"]
-[ext_resource type="PackedScene" uid="uid://drqt5gc0jk617" path="res://scenes/Turrets/MachineGun/MachineGun.tscn" id="18_nl83v"]
-[ext_resource type="PackedScene" uid="uid://dlibrupci2v80" path="res://scenes/Turrets/Incendiary/Incendiary.tscn" id="19_w5l1a"]
-[ext_resource type="PackedScene" uid="uid://d0d2up8nwdif3" path="res://scenes/Turrets/Blast/Blast.tscn" id="20_6jc0m"]
-[ext_resource type="PackedScene" uid="uid://dqcassbdhp1tv" path="res://scenes/Turrets/Artillery/Artillery.tscn" id="21_kpyht"]
 [ext_resource type="PackedScene" uid="uid://bnhwjmce2un5i" path="res://scenes/UI-UX/UI/MENUs/DemolishingMenuUI.tscn" id="22_ffsap"]
 [ext_resource type="Texture2D" uid="uid://ce0a578cfifiq" path="res://assets/Icons/SETTINGS.png" id="23_6jc0m"]
 [ext_resource type="Script" uid="uid://dq8gqvsd8dy4l" path="res://scripts/UI-UX/UI/ThreatIndicators.gd" id="23_cdtu6"]
@@ -329,10 +325,6 @@ transform = Transform2D(1, 0, 0, 1, 0, -80)
 offset_left = 3.0
 offset_right = 3.0
 train = NodePath("../../Player/TrainHead")
-turret_1_scene = ExtResource("18_nl83v")
-turret_2_scene = ExtResource("19_w5l1a")
-turret_3_scene = ExtResource("20_6jc0m")
-turret_4_scene = ExtResource("21_kpyht")
 
 [node name="DemolishingMenuUI" parent="HUD" unique_id=1660696465 node_paths=PackedStringArray("train") instance=ExtResource("22_ffsap")]
 train = NodePath("../../Player/TrainHead")
@@ -484,12 +476,11 @@ metadata/_edit_use_anchors_ = true
 current_armor = 0
 wagons = [NodePath("Wagon1"), null]
 checkpoint_indicator = NodePath("../../HUD/CheckpointIndicator")
-gate_wait_time = 30.0
+gate_wait_time = 5.0
 defeat_menu = NodePath("../../HUD/DefeatMenu")
 speed_lever = NodePath("../../HUD/SpeedLever")
 progress_bar = NodePath("../../HUD/TrainProgressBar")
 destination_node = NodePath("../../DestinationPoint")
-starting_metal = 400
 level_id = "level02"
 level_spawner = NodePath("../../EnemySpawner")
 pre_game_controller = NodePath("../../PreGame")

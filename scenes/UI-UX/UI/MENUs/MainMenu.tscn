@@ -10,6 +10,7 @@
 [ext_resource type="FontFile" uid="uid://dqwk8wrul1clt" path="res://assets/UI/fonts/cnrgn_army/CNRGN-Army.ttf" id="5_3v7yo"]
 [ext_resource type="LabelSettings" uid="uid://6t6h7iy5achu" path="res://assets/UI/labels/title_label.tres" id="6_mrldo"]
 [ext_resource type="Theme" uid="uid://u17ymhp7hkpl" path="res://assets/UI/themes/accent_theme.tres" id="7_huahg"]
+[ext_resource type="LabelSettings" uid="uid://d0yf8g7u342ts" path="res://assets/UI/labels/header_label.tres" id="11_tvy5f"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i5cg6"]
 content_margin_left = 10.0
@@ -159,10 +160,19 @@ size_flags_horizontal = 4
 text = "RESEARCH"
 
 [node name="CreditsButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=554847561]
+visible = false
 custom_minimum_size = Vector2(450, 120)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "CREDITS"
+
+[node name="EraseButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1280004003]
+custom_minimum_size = Vector2(350, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 60
+text = "ERASE SAVE"
 
 [node name="MetalClick" type="AudioStreamPlayer" parent="." unique_id=1811167691]
 stream = ExtResource("2_6sobg")
@@ -171,8 +181,81 @@ bus = &"SFX"
 [node name="StartTimer" type="Timer" parent="." unique_id=1129727915]
 wait_time = 0.3
 
+[node name="EraseConfirmation" type="CanvasLayer" parent="." unique_id=1657224066]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="EraseConfirmation" unique_id=275415413]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.19607843)
+
+[node name="CenterContainer" type="CenterContainer" parent="EraseConfirmation" unique_id=995191819]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_2qtn0")
+
+[node name="PanelContainer" type="PanelContainer" parent="EraseConfirmation/CenterContainer" unique_id=1124039809]
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="EraseConfirmation/CenterContainer/PanelContainer" unique_id=2085889625]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EraseConfirmation/CenterContainer/PanelContainer/MarginContainer" unique_id=425295056]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="EraseConfirmation/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1676298496]
+layout_mode = 2
+size_flags_vertical = 3
+text = "ARE YOU CERTAIN?"
+label_settings = ExtResource("11_tvy5f")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="EraseConfirmation/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2142900424]
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "This will undo all progress"
+label_settings = SubResource("LabelSettings_huahg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="EraseConfirmation/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1722633151]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 100
+
+[node name="NoButton" type="Button" parent="EraseConfirmation/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=555347862]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("7_huahg")
+theme_override_font_sizes/font_size = 60
+text = "NO"
+
+[node name="YesButton" type="Button" parent="EraseConfirmation/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2025873272]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 60
+text = "YES"
+
 [connection signal="pressed" from="VBoxContainer/SettingsButton" to="VBoxContainer/SettingsButton" method="_on_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/ContinueButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/RailmapButton" to="." method="_on_railmap_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/ResearchButton" to="." method="_on_research_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/VBoxContainer/EraseButton" to="." method="_on_erase_button_pressed"]
+[connection signal="pressed" from="EraseConfirmation/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/NoButton" to="." method="_on_no_button_pressed"]
+[connection signal="pressed" from="EraseConfirmation/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/YesButton" to="." method="_on_yes_button_pressed"]

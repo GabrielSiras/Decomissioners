@@ -100,17 +100,18 @@ max_health = 1300
 wheel_markers = [NodePath("Marker3D"), NodePath("Marker3D2")]
 health_bar_scene = ExtResource("2_sktq5")
 brake_vfx_scene = ExtResource("2_wj5ji")
+starting_metal = 150
 
 [node name="Model3D" parent="." unique_id=1468624311 instance=ExtResource("2_8tskr")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.045, 0, 0)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.045, 0, 0.3973608)
 visible = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=681119158]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.135, 0.053, 0.701, -1.761)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.135, 0.053, 0.701, -1.3636392)
 shape = SubResource("BoxShape3D_v5pwx")
 
 [node name="TurretSlots" type="Node3D" parent="." unique_id=308439791]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.009, -3.011)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.009, -2.613639)
 
 [node name="Slot1" type="Area3D" parent="TurretSlots" unique_id=407812847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.09144, 1.0491415)
@@ -137,13 +138,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0376091, -0.087677, 0.00429
 shape = SubResource("BoxShape3D_qmg03")
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=2091457869]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0337296, -0.010337591, -0.03940749)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0337296, -0.010337591, 0.3579533)
 
 [node name="Marker3D2" type="Marker3D" parent="." unique_id=351402532]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9609299, -0.010337591, -0.03940749)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9609299, -0.010337591, 0.3579533)
 
 [node name="LeftWindowMarker" type="Marker3D" parent="." unique_id=567838373]
-transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -0.958, 1.1378174, -10.823292)
+transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -0.958, 1.1378174, -10.425932)
 
 [node name="PitchFlow" type="GPUParticles3D" parent="LeftWindowMarker" unique_id=468957189]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.7481504, 1.4680312, 8.357769)
@@ -177,7 +178,7 @@ process_material = SubResource("ParticleProcessMaterial_0qs7v")
 draw_pass_1 = ExtResource("6_f7wff")
 
 [node name="RightWindowMarker" type="Marker3D" parent="." unique_id=768177988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.957, 1.1378174, -10.823292)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.957, 1.1378174, -10.425932)
 
 [node name="PitchFlow" type="GPUParticles3D" parent="RightWindowMarker" unique_id=468784966]
 transform = Transform3D(1, 0, 1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0.66860986, 1.4680312, 8.357769)
@@ -211,4 +212,4 @@ process_material = SubResource("ParticleProcessMaterial_0qs7v")
 draw_pass_1 = ExtResource("6_f7wff")
 
 [node name="TrainCabinUpdated" parent="." unique_id=921164950 instance=ExtResource("8_nf4b6")]
-transform = Transform3D(-3.14722e-08, 0, -0.72, 0, 0.72, 0, 0.72, 0, -3.14722e-08, 0, 0.14981735, -1.4432915)
+transform = Transform3D(-3.14722e-08, 0, -0.72, 0, 0.72, 0, 0.72, 0, -3.14722e-08, 0, 0.14981735, -1.0459307)

@@ -12,6 +12,8 @@ var original_button_text: String = ""
 func _ready() -> void:
 	super._ready()
 	
+	_unlock_skill()
+	
 	original_button_text = text
 	
 	if not is_instance_valid(cooldown_timer):
@@ -56,3 +58,7 @@ func _on_cooldown_finished() -> void:
 	is_on_cooldown = false
 	disabled = false
 	text = original_button_text
+
+func _unlock_skill() -> void:
+	if GameProgress.is_unlocked("level03"):
+		visible = true

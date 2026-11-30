@@ -47,7 +47,7 @@ func _physics_process(delta: float) -> void:
 
 
 func shoot_at_target() -> void:
-	if not enemy_projectile_scene or not is_instance_valid(target):
+	if not enemy_projectile_scene or not is_instance_valid(target) or target.is_in_group("destroyed"):
 		return
 
 	if alternate_fire:
@@ -78,7 +78,7 @@ func _get_closest_target() -> Node3D:
 	var shortest_dist: float = INF
 	
 	for t in possible_targets:
-		if is_instance_valid(t) and not t.is_queued_for_deletion():
+		if is_instance_valid(t) and not t.is_queued_for_deletion() and not t.is_in_group("destroyed"):
 			var dist = global_position.distance_squared_to(t.global_position)
 			if dist < shortest_dist:
 				shortest_dist = dist

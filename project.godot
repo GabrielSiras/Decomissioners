@@ -43,6 +43,7 @@ import/blender/enabled=false
 
 hide_on_end=""
 spawned_enemies=""
+destroyed=""
 
 [layer_names]
 

@@ -158,6 +158,7 @@ func _on_refund_button_pressed() -> void:
 	_restore_sockets()
 	_refresh_selected()
 	points_label.text = str(UpgradeManager.research_points)
+	GameProgress.save_progress()
 
 func _turn_off_hud() -> void:
 	selected_upgrade_hud.visible = false

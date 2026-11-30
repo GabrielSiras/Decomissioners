@@ -53,7 +53,7 @@ func _current_catch_up_bonus(train_spd: float) -> float:
 	return lerpf(catch_up_speed_bonus, catch_up_min_bonus, t)
 
 func _ensure_valid_slot() -> void:
-	if not is_instance_valid(current_target_node):
+	if not is_instance_valid(current_target_node) or current_target_node.is_in_group("destroyed"):
 		_find_available_slot()
 
 func _find_available_slot() -> void:
@@ -63,7 +63,7 @@ func _find_available_slot() -> void:
 	if "wagons" in target and target.wagons.size() > 0:
 		for i in range(target.wagons.size() - 1, -1, -1):
 			var wagon = target.wagons[i]
-			if is_instance_valid(wagon) and wagon.has_method("has_available_slot") and wagon.has_available_slot():
+			if is_instance_valid(wagon) and not wagon.is_in_group("destroyed") and wagon.has_method("has_available_slot") and wagon.has_available_slot():
 				current_target_node = wagon
 				assigned_slot_index = wagon.occupy_slot(self)
 				if wagon.has_method("get_slot_z_offset"):
@@ -73,7 +73,10 @@ func _find_available_slot() -> void:
 	current_target_node = target
 
 func _get_active_target() -> Node3D:
-	return current_target_node if is_instance_valid(current_target_node) else target
+	if is_instance_valid(current_target_node):
+		return current_target_node 
+	else:
+		return target
 
 func _update_movement(active_target: Node3D) -> void:
 	velocity = Vector3.ZERO

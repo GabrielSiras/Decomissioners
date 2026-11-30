@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 	var train := _get_train()
 	if not is_instance_valid(train):
 		return
-	if not is_instance_valid(target):
+	if not is_instance_valid(target) or target.is_in_group("destroyed"):
 		_pick_new_wagon()
 		if not is_instance_valid(target):
 			return
@@ -174,7 +174,7 @@ func _train_z_range(train: Node3D) -> Vector2:
 
 func _pick_new_wagon() -> void:
 	var wagons = get_tree().get_nodes_in_group("wagons")
-	wagons = wagons.filter(func(w): return is_instance_valid(w) and not w.is_queued_for_deletion())
+	wagons = wagons.filter(func(w): return is_instance_valid(w) and not w.is_queued_for_deletion() and not w.is_in_group("destroyed"))
 
 	if wagons.is_empty():
 		var players = get_tree().get_nodes_in_group("player_base")
@@ -194,7 +194,7 @@ func _pick_nearest_wagon() -> void:
 	var best: Node3D = null
 	var best_d: float = INF
 	for w in get_tree().get_nodes_in_group("wagons"):
-		if not is_instance_valid(w) or w.is_queued_for_deletion():
+		if not is_instance_valid(w) or w.is_queued_for_deletion() or w.is_in_group("destroyed"):
 			continue
 		var d := global_position.distance_squared_to(w.global_position)
 		if d < best_d:

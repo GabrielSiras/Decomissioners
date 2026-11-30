@@ -50,13 +50,33 @@ func go_to_next_level() -> void:
 func save_progress() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("progress", "completed", completed)
+	cfg.set_value("research_points", "value", UpgradeManager.research_points)
+	for key in UpgradeManager.upgrades:
+		cfg.set_value(key, "Level", UpgradeManager.upgrades[key]["Level"])
+	
 	cfg.save(SAVE_PATH)
 
 func load_progress() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(SAVE_PATH) == OK:
 		completed = cfg.get_value("progress", "completed", [])
+		UpgradeManager.research_points = cfg.get_value("research_points", "value", [])
+		for key in UpgradeManager.upgrades:
+			var upgrade = UpgradeManager.upgrades[key]
+			upgrade["Level"] = cfg.get_value(key, "Level", [])
 
 func reset_progress() -> void:
+	print("PROGRESSO APAGADO")
+	if FileAccess.file_exists(SAVE_PATH):
+		DirAccess.remove_absolute(SAVE_PATH)
+	var i = 0
+	for key in UpgradeManager.upgrades:
+		var upgrade: Dictionary = UpgradeManager.upgrades[key]
+		if i >= 4:
+			UpgradeManager.upgrades[key]["Level"] = 1
+		else:
+			UpgradeManager.upgrades[key]["Level"] = 0
+		i += 1
+	UpgradeManager.research_points = 0
 	completed.clear()
 	save_progress()

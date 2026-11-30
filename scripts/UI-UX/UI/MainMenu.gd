@@ -8,6 +8,7 @@ extends Control
 
 @onready var metal_click: AudioStreamPlayer = $MetalClick
 @onready var start_timer: Timer = $StartTimer
+@onready var erase_confirmation_box: CanvasLayer = $EraseConfirmation
 @export var default_level_path: String = "res://scenes/Levels/Level01.tscn"
 @export var level_scenes: Dictionary = {
 	"level01": "res://scenes/Levels/Level01.tscn",
@@ -84,3 +85,15 @@ func _on_credits_button_pressed() -> void:
 	_play_click()
 	var credits_instance = credits_overlay.instantiate()
 	add_child(credits_instance)
+
+func _on_erase_button_pressed() -> void:
+	erase_confirmation_box.visible = true
+
+func _on_yes_button_pressed() -> void:
+	GameProgress.reset_progress()
+	CheckpointManager.clear()
+	_refresh_continue_button()
+	erase_confirmation_box.visible = false
+
+func _on_no_button_pressed() -> void:
+	erase_confirmation_box.visible = false

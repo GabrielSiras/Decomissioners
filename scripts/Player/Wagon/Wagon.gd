@@ -191,10 +191,11 @@ func take_damage(amount: int, penetration: float = 1.0) -> void:
 func destroy_wagon() -> void:	
 	wagon_broken.visible = true
 	wagon_whole.visible = false
+	add_to_group("destroyed")
 	
 	var slots = get_tree().get_nodes_in_group("slots")
 	for slot in slots:
-		demolish_turret_at_slot(slot)
+		train_head.demolish_turret_at_slot(slot)
 		slot.visible = false
 	
 	#if is_instance_valid(train_head):
@@ -204,9 +205,12 @@ func destroy_wagon() -> void:
 	#queue_free()
 
 func restore_wagon() -> void:
-	if wagon_broken.visible == true:
+	health = max_health
+	
+	if is_in_group("destroyed"):
 		wagon_whole.visible = true
 		wagon_broken.visible = false
+		remove_from_group("destroyed")
 	
 	var slots = get_tree().get_nodes_in_group("slots")
 	for slot in slots:

@@ -7,6 +7,9 @@ var supercharge_skill: SuperchargeSkill
 var original_button_text: String = ""
 func _ready() -> void:
 	super._ready()
+	
+	_unlock_skill()
+	
 	cooldown_timer.one_shot = true
 	original_button_text = text
 	if supercharge_skill_scene:
@@ -38,3 +41,7 @@ func _on_cooldown_finished() -> void:
 	is_on_cooldown = false
 	disabled = false
 	text = original_button_text
+	
+func _unlock_skill() -> void:
+	if GameProgress.is_unlocked("level02"):
+		visible = true
