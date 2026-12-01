@@ -15,7 +15,7 @@ script = ExtResource("2_34g8i")
 cone_angle_degrees = 60.0
 flame_vfx = NodePath("FlamethrowerVFX")
 debuff_duration = 2.0
-cone_angle_per_level = Array[float]([60.0, 70.0, 80.0])
+cone_angle_per_level = Array[float]([30.0, 60.0, 90.0])
 debuff_duration_per_level = Array[float]([2.0, 2.5, 3.0])
 projectile_scene = null
 upgrade_key = "Incendiary"
@@ -28,8 +28,11 @@ penetration_per_level = Array[float]([1.0, 1.0, 1.0])
 [node name="CollisionShape3D" parent="RangeArea" parent_id_path=PackedInt32Array(615499785) index="0" unique_id=1991760536]
 shape = SubResource("SphereShape3D_2emrk")
 
+[node name="Muzzle" parent="." index="1" unique_id=143445419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.166, -0.74)
+
 [node name="FlamethrowerVFX" parent="." index="3" unique_id=134806838 instance=ExtResource("3_fs2uq")]
-transform = Transform3D(-0.9999998, 0, -3.0520718e-07, 0, 1, 0, 1.5099577e-07, 0, -2.021296, 0, 0, 0)
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, -1.1596491)
 
 [node name="ModelT1" type="Node3D" parent="." index="4" unique_id=1398170845]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)

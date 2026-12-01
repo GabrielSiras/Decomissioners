@@ -172,9 +172,10 @@ toggle_mode = true
 supercharge_skill_scene = ExtResource("28_nm60t")
 train = NodePath("../../../Player/TrainHead")
 
-[node name="BlackPitchSkillButton" parent="Skills/GridContainer" unique_id=66681180 instance=ExtResource("29_6srba")]
+[node name="BlackPitchSkillButton" parent="Skills/GridContainer" unique_id=66681180 node_paths=PackedStringArray("train") instance=ExtResource("29_6srba")]
 layout_mode = 2
 size_flags_horizontal = 6
+train = NodePath("../../../Player/TrainHead")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1368257838 groups=["hide_on_end"]]
 

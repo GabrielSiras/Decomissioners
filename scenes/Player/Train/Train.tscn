@@ -50,7 +50,7 @@ scale_curve = SubResource("CurveTexture_bf2pp")
 color_ramp = SubResource("GradientTexture1D_n34c7")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sjg42"]
-size = Vector3(4.816559, 0.58239746, 10.974075)
+size = Vector3(3.5, 0.582, 10.974)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nf4b6"]
 transparency = 1
@@ -148,10 +148,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0337296, -0.010337591, 0.35
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9609299, -0.010337591, 0.3579533)
 
 [node name="LeftWindowMarker" type="Marker3D" parent="." unique_id=567838373]
-transform = Transform3D(1, 0, 1.7484555e-07, 0, 1, 0, -1.7484555e-07, 0, 1, -0.958, 1.1378174, -10.425932)
+transform = Transform3D(0.9999999, 0, 2.97421e-07, 0, 1, 0, -1.7484554e-07, 0, 1.7010498, -0.95799994, 1.1378174, -10.764267)
 
 [node name="PitchFlow" type="GPUParticles3D" parent="LeftWindowMarker" unique_id=468957189]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -0.7481504, 1.4680312, 8.357769)
+transform = Transform3D(-1, 0, 8.742276e-08, 0, 0.9999999, 0, -8.742278e-08, 0, -1, -0.74814975, 1.4680308, 5.396397)
 material_override = SubResource("StandardMaterial3D_nyxcj")
 emitting = false
 amount = 40
@@ -167,11 +167,11 @@ collision_mask = 8
 script = ExtResource("7_nyxcj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWindowMarker/Area3D" unique_id=854607363]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5199282, -0.4312024, 10.033319)
+transform = Transform3D(0.99999994, 0, 1.1368684e-13, 0, 0.9999998, 0, 0, 0, 1.4456065, -2.0000005, -0.43099982, 12.304501)
 shape = SubResource("BoxShape3D_sjg42")
 
 [node name="PuddleVFX" type="GPUParticles3D" parent="LeftWindowMarker/Area3D" unique_id=1313302710]
-transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, -4.3103337, -0.4463073, 9.144153)
+transform = Transform3D(0.1, -1.7763568e-15, 0, 0, -4.3711386e-09, 0.099999994, 0, -0.1, -4.371139e-09, -4.310333, -0.44630724, 6.2924953)
 material_override = SubResource("StandardMaterial3D_nf4b6")
 emitting = false
 amount = 20
@@ -182,10 +182,10 @@ process_material = SubResource("ParticleProcessMaterial_0qs7v")
 draw_pass_1 = ExtResource("6_f7wff")
 
 [node name="RightWindowMarker" type="Marker3D" parent="." unique_id=768177988]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.957, 1.1378174, -10.425932)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.7010498, 0.957, 1.1378174, -10.764267)
 
 [node name="PitchFlow" type="GPUParticles3D" parent="RightWindowMarker" unique_id=468784966]
-transform = Transform3D(1, 0, 1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0.66860986, 1.4680312, 8.357769)
+transform = Transform3D(1, 0, 1.509958e-07, 0, 1, 0, 1.5099582e-07, 0, -1, 0.66860986, 1.4680312, 5.3963976)
 material_override = SubResource("StandardMaterial3D_nyxcj")
 emitting = false
 amount = 40
@@ -201,11 +201,11 @@ collision_mask = 8
 script = ExtResource("7_nyxcj")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RightWindowMarker/Area3D" unique_id=339871976]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6711786, -0.4312024, 10.033323)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.4456065, 2.0000002, -0.431, 12.304501)
 shape = SubResource("BoxShape3D_sjg42")
 
 [node name="PuddleVFX" type="GPUParticles3D" parent="RightWindowMarker/Area3D" unique_id=774153348]
-transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 4.505026, -0.4463073, 9.144153)
+transform = Transform3D(0.1, 0, 0, 0, -4.371139e-09, 0.1, 0, -0.1, -4.371139e-09, 4.505026, -0.4463073, 6.2924953)
 material_override = SubResource("StandardMaterial3D_nf4b6")
 emitting = false
 amount = 20

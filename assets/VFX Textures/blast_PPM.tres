@@ -1,0 +1,45 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://dyi3wy627jbla"]
+
+[sub_resource type="Curve" id="Curve_jn742"]
+_data = [Vector2(0.08157895, 0), 0.0, 24.536427, 0, 0, Vector2(0.2026316, 1), 0.15728468, 0.15728468, 0, 0, Vector2(0.627451, 0), -0.50077, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_6ick5"]
+curve = SubResource("Curve_jn742")
+
+[sub_resource type="Curve" id="Curve_7xvoe"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.49462366), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_hpqx0"]
+curve_x = SubResource("Curve_7xvoe")
+
+[sub_resource type="Curve" id="Curve_e4fcl"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_42xip"]
+curve = SubResource("Curve_e4fcl")
+
+[sub_resource type="Curve" id="Curve_ksonk"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.22000003), 0.0, 0.0, 0, 0, Vector2(1, 1.0000001), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ksonk"]
+curve = SubResource("Curve_ksonk")
+
+[resource]
+direction = Vector3(0, 0, -1)
+spread = 90.0
+directional_velocity_min = 50.139984
+directional_velocity_max = 50.139984
+directional_velocity_curve = SubResource("CurveXYZTexture_hpqx0")
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(2, 2, 2)
+scale_3d_max = Vector3(2, 2, 2)
+scale_curve = SubResource("CurveTexture_ksonk")
+color = Color(0.72156864, 0.9490196, 0.9137255, 1)
+alpha_curve = SubResource("CurveTexture_6ick5")
+emission_curve = SubResource("CurveTexture_42xip")

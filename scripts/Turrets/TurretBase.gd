@@ -64,8 +64,6 @@ func _process(_delta: float) -> void:
 		if shoot_timer.is_stopped():
 			shoot()
 			shoot_timer.start()
-	else:
-		shoot_timer.stop()
 
 func set_level(lvl: int) -> void:
 	turret_level = clampi(lvl, 1, level_models.size())

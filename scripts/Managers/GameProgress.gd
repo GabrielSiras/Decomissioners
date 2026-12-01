@@ -77,6 +77,6 @@ func reset_progress() -> void:
 		else:
 			UpgradeManager.upgrades[key]["Level"] = 0
 		i += 1
-	UpgradeManager.research_points = 0
+	UpgradeManager.research_points = 3
 	completed.clear()
 	save_progress()

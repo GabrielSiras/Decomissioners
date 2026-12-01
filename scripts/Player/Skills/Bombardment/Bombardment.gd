@@ -8,7 +8,7 @@ signal cancelled
 @export var damage: int = 400
 @export var damage_radius: float = 3.0
 @export var explosion_effect_scene: PackedScene
-@export var lifetime: float = 1.0
+@export var lifetime: float = 10.0
 
 var camera: Camera3D
 

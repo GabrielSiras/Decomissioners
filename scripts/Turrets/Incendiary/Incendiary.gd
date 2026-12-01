@@ -9,7 +9,7 @@ extends TurretBase
 @export var debuff_duration: float = 2.0
 
 @export_category("Dados por Nível (índice 0 = T1)")
-@export var cone_angle_per_level: Array[float] = [60.0, 70.0, 80.0]
+@export var cone_angle_per_level: Array[float] = [40.0, 60.0, 80.0]
 @export var debuff_duration_per_level: Array[float] = [2.0, 2.5, 3.0]
 
 var is_firing: bool = false
@@ -28,6 +28,7 @@ func set_level(lvl: int) -> void:
 	var i: int = turret_level - 1
 	cone_angle_degrees = cone_angle_per_level[mini(i, cone_angle_per_level.size() - 1)]
 	debuff_duration = debuff_duration_per_level[mini(i, debuff_duration_per_level.size() - 1)]
+	flame_vfx._increase_spread((cone_angle_per_level[mini(i, cone_angle_per_level.size() - 1)])/2.0)
 
 func _process(delta: float) -> void:
 	super._process(delta)

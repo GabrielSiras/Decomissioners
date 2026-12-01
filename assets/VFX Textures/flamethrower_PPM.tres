@@ -1,0 +1,38 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://byaxbi5ttyton"]
+
+[sub_resource type="Curve" id="Curve_mu4gs"]
+_data = [Vector2(0, 1), 0.0, -0.2611364, 0, 0, Vector2(1, 0), -3.721203, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ksonk"]
+curve = SubResource("Curve_mu4gs")
+
+[sub_resource type="Gradient" id="Gradient_3ddwe"]
+offsets = PackedFloat32Array(0, 0.20300752, 0.48034933, 0.8082707, 1)
+colors = PackedColorArray(2.1926014, 1.7971147, 0.94369614, 1, 1.4954206, 1.0662994, 0.4226177, 1, 0.90470505, 0.4706864, 0, 1, 1.1930753, 0.15545975, 0, 1, 1.1931082, 0, 0.2072411, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_6gwov"]
+gradient = SubResource("Gradient_3ddwe")
+
+[sub_resource type="Curve" id="Curve_mcxtg"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 0.6236559), 0.0, 0.0, 0, 0, Vector2(1, 1.6774194), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xfksd"]
+curve = SubResource("Curve_mcxtg")
+
+[resource]
+lifetime_randomness = 0.3
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector3(0, 0, 0)
+spread = 30.0
+initial_velocity_min = 20.0
+initial_velocity_max = 20.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.29999998
+scale_max = 0.59999996
+scale_curve = SubResource("CurveTexture_xfksd")
+color_ramp = SubResource("GradientTexture1D_6gwov")
+alpha_curve = SubResource("CurveTexture_ksonk")

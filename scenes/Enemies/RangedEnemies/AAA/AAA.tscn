@@ -19,14 +19,14 @@ current_armor = 0
 metal_reward = 100
 
 [node name="Model3D" parent="." index="0" unique_id=715176889 instance=ExtResource("2_ddjdu")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(-6.556708e-08, 0, 1.5, 0, 1.5, 0, -1.5, 0, -6.556708e-08, 0, 0, 0)
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=1838556396]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005966902, 0.5048182, -0.32195926)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.005966902, 0.5048182, -0.32195926)
 shape = SubResource("BoxShape3D_275pc")
 
 [node name="Muzzle" parent="." index="2" unique_id=880355141]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38738203, 0.8939553, -0.9790003)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.5688772, 1.3211603, -1.4705942)
 
 [node name="Muzzle2" type="Marker3D" parent="." index="3" unique_id=582924270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38737917, 0.8939553, -0.9790003)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.569, 1.3207505, -1.4701583)

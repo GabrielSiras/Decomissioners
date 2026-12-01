@@ -76,3 +76,4 @@ func _play_blast_vfx() -> void:
 		var vfx = blast_vfx_scene.instantiate()
 		get_parent().add_child(vfx)
 		vfx.global_transform = muzzle.global_transform if is_instance_valid(muzzle) else global_transform
+		vfx._blast(turret_level)
