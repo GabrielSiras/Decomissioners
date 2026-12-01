@@ -99,6 +99,18 @@ shadow_color = Color(0, 0, 0, 0.49411765)
 shadow_size = 10
 shadow_offset = Vector2(0, 5.01)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mkvk5"]
+bg_color = Color(0.25466657, 1, 0.13999999, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.08468992, 0.08468994, 0.08468986, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jw50"]
 content_margin_top = 50.0
 bg_color = Color(0.16470589, 0.19607843, 0.20784314, 1)
@@ -562,6 +574,7 @@ custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("4_ja1no")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mkvk5")
 toggle_mode = true
 
 [node name="BombardmentSocket2" type="Button" parent="MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer/Bombardment/VBoxContainer/HBoxContainer" unique_id=2111496616 groups=["BombardmentSockets"]]
@@ -629,6 +642,7 @@ custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("4_ja1no")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mkvk5")
 toggle_mode = true
 
 [node name="RepairSocket2" type="Button" parent="MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer/Repair/VBoxContainer/HBoxContainer" unique_id=623166520 groups=["RepairSockets"]]
@@ -696,6 +710,7 @@ custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("4_ja1no")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mkvk5")
 toggle_mode = true
 
 [node name="SuperchargeSocket2" type="Button" parent="MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer/Supercharge/VBoxContainer/HBoxContainer" unique_id=1131428466 groups=["SuperchargeSockets"]]
@@ -784,6 +799,7 @@ custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("4_ja1no")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mkvk5")
 toggle_mode = true
 
 [node name="PitchSocket2" type="Button" parent="MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer/Pitch/VBoxContainer/HBoxContainer" unique_id=361982460 groups=["PitchSockets"]]
@@ -894,6 +910,7 @@ custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("4_ja1no")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mkvk5")
 toggle_mode = true
 
 [node name="MachinegunSocket2" type="Button" parent="MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer/Machinegun/VBoxContainer/HBoxContainer" unique_id=966006358 groups=["MachinegunSockets"]]
@@ -961,6 +978,7 @@ custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("4_ja1no")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mkvk5")
 toggle_mode = true
 
 [node name="ArtillerySocket2" type="Button" parent="MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer/Artillery/VBoxContainer/HBoxContainer" unique_id=421092655 groups=["ArtillerySockets"]]
@@ -1028,6 +1046,7 @@ custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("4_ja1no")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mkvk5")
 toggle_mode = true
 
 [node name="BlastSocket2" type="Button" parent="MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer/Blast/VBoxContainer/HBoxContainer" unique_id=293088737 groups=["BlastSockets"]]
@@ -1116,6 +1135,7 @@ custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("4_ja1no")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_mkvk5")
 toggle_mode = true
 
 [node name="IncendiarySocket2" type="Button" parent="MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer/Incendiary/VBoxContainer/HBoxContainer" unique_id=922115945 groups=["IncendiarySockets"]]

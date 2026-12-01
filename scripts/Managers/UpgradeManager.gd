@@ -30,8 +30,14 @@ func preview(key: String) -> String:
 	var lines: Array[String] = []
 	for e in PREVIEW[key]:
 		var arr: Array = e["arr"]
-		var cur: float = arr[clampi(lvl, 0, arr.size() - 1)] * e["mult"]
-		var nxt: float = arr[clampi(lvl + 1, 0, arr.size() - 1)] * e["mult"]
+		var cur: float
+		var nxt: float
+		if upgrades.keys().find(key) < 4:
+			cur = arr[clampi(lvl, 0, arr.size() - 1)] * e["mult"]
+			nxt = arr[clampi(lvl + 1, 0, arr.size() - 1)] * e["mult"]
+		else:
+			cur = arr[clampi(lvl-1, 0, arr.size() - 1)] * e["mult"]
+			nxt = arr[clampi(lvl, 0, arr.size() - 1)] * e["mult"]
 		lines.append("%s: %s%s → %s%s" % [e["label"], str(snappedf(cur, 0.1)), e["suffix"], str(snappedf(nxt, 0.1)), e["suffix"]])
 	return "\n".join(lines)
 
@@ -56,24 +62,24 @@ const TRANSMISSION_POWER  := [5, 6, 7, 8, 9]
 const WAGON_LIMIT         := [1, 2, 3, 4, 5]
 
 # skills
-const BOMB_DAMAGE_MULT := [1.0, 1.25, 1.5, 1.75]
-const BOMB_RADIUS_MULT := [1.0, 1.15, 1.3, 1.45]
+const BOMB_DAMAGE_MULT := [1.0, 1.25, 1.5]
+const BOMB_RADIUS_MULT := [1.0, 1.15, 1.3]
 
-const PITCH_SLOW       := [0.2, 0.3, 0.4, 0.5]
+const PITCH_SLOW       := [0.2, 0.35, 0.5]
 
-const SUPER_DURATION   := [5.0, 6.0, 7.0, 8.0]
-const SUPER_ATK_SPEED  := [1.2, 1.3, 1.4, 1.5]
-const SUPER_DAMAGE_MULT := [1.15, 1.2, 1.25, 1.3]
+const SUPER_DURATION   := [5.0, 7.0, 9.0]
+const SUPER_ATK_SPEED  := [1.2, 1.35, 1.5]
+const SUPER_DAMAGE_MULT := [1.1, 1.2, 1.3]
 
-const REPAIR_HEAL     := [400, 450, 500, 550]
-const REPAIR_COST     := [45, 40, 45, 30]
-const REPAIR_COOLDOWN := [21.0, 20.0 , 19.0, 18.0]
+const REPAIR_HEAL     := [400, 550, 700]
+const REPAIR_COST     := [50, 45, 40]
+const REPAIR_COOLDOWN := [22.0, 20.0 , 18.0]
 
 func level(key: String) -> int:
 	return upgrades[key]["Level"]
 
 func pick(arr: Array, key: String) -> float:
-	return arr[clampi(upgrades[key]["Level"], 0, arr.size() - 1)]
+	return arr[clampi(upgrades[key]["Level"]-1, 0, arr.size() - 1)]
 
 func add_research_points(n: int) -> void:
 	research_points += n

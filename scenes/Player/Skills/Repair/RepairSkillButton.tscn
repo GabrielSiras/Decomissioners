@@ -56,7 +56,6 @@ expand_icon = true
 script = ExtResource("1_kpy8o")
 repair_skill_scene = ExtResource("4_k3gle")
 cost_label = NodePath("PanelContainer/HBoxContainer/CostLabel")
-cooldown_time = 20.0
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1992461204]
 layout_mode = 0
