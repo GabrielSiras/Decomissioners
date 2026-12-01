@@ -521,7 +521,7 @@ func get_upgrade_status(slot: Node3D) -> Dictionary:
 	if next > UpgradeManager.level(t.upgrade_key):
 		return {"can": false, "reason": "Locked", "cost": 0}
 
-	var cost: int = maxi(0, t.cost_per_level[next - 1] - t.cost_per_level[cur - 1])
+	var cost: int = maxi(0, t.cost_per_level[next - 1])
 	if _slot_owner(slot).free_energy() < 1:
 		return {"can": false, "reason": "No energy", "cost": cost}
 	if MetalManager.get_metal() < cost:

@@ -97,7 +97,7 @@ func _update_bar_position() -> void:
 		health_bar.position = camera.unproject_position(world_pos) - health_bar.size * 0.5
 	if is_instance_valid(energy_bar):
 		energy_bar.visible = health_bar.visible
-		energy_bar.position = health_bar.position + Vector2(0, health_bar.size.y + 2)
+		energy_bar.position = health_bar.position + Vector2(0, health_bar.size.y + 3)
 
 func _slot_owner(slot: Node) -> Node:
 	var n: Node = slot.get_parent()

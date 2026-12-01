@@ -20,7 +20,7 @@ shadow_offset = Vector2(0, 1)
 bg_color = Color(1, 1, 1, 1)
 
 [node name="EnergyBar" type="ProgressBar" unique_id=4689051]
-z_index = 1
+z_index = 2
 offset_right = 340.0
 offset_bottom = 50.0
 theme_override_styles/background = SubResource("StyleBoxEmpty_mhnnr")
