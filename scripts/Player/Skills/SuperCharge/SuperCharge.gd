@@ -10,10 +10,23 @@ extends Node
 @export_category("Referências")
 @export var building_ui: Control
 
+@export_category("Áudio")
+@export var supercharge_sounds: Array[AudioStream] = []
+@export var min_pitch: float = 0.94
+@export var max_pitch: float = 1.06
+@export var avoid_repeat: bool = true
+
+@onready var sfx_player: AudioStreamPlayer = $SfxPlayer
+
 var is_targeting: bool = false
 var is_on_cooldown: bool = false
+var _last_sound: AudioStream
 
 signal skill_executed
+
+func _ready() -> void:
+	if is_instance_valid(sfx_player):
+		sfx_player.bus = "SFX"
 
 func activate_skill_targeting() -> void:
 	is_targeting = true
@@ -36,6 +49,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 		if is_instance_valid(clicked_wagon):
 			if _apply_supercharge_on_wagon(clicked_wagon):
+				_play_random_supercharge_sfx()
 				_cancel_targeting()
 				_start_cooldown()
 				skill_executed.emit()
@@ -45,6 +59,25 @@ func _unhandled_input(event: InputEvent) -> void:
 			print("O clique funcionou, mas o Raycast NÃO acertou em nada na Layer 2!")
 
 		get_viewport().set_input_as_handled()
+
+func _play_random_supercharge_sfx() -> void:
+	if not is_instance_valid(sfx_player):
+		return
+
+	var valid: Array[AudioStream] = supercharge_sounds.filter(func(s): return s != null)
+	if valid.is_empty():
+		return
+
+	var pool: Array[AudioStream] = valid
+	if avoid_repeat and valid.size() > 1 and _last_sound in valid:
+		pool = valid.filter(func(s): return s != _last_sound)
+
+	var chosen: AudioStream = pool.pick_random()
+	_last_sound = chosen
+
+	sfx_player.stream = chosen
+	sfx_player.pitch_scale = randf_range(min_pitch, max_pitch)
+	sfx_player.play()
 
 func _raycast_select_wagon(screen_pos: Vector2) -> Node3D:
 	var camera = get_viewport().get_camera_3d()

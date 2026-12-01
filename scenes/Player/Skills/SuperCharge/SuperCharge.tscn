@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://d3x5pnba5lgn7"]
 
 [ext_resource type="Script" uid="uid://ctuc564pfbc6x" path="res://scripts/Player/Skills/SuperCharge/SuperCharge.gd" id="1_jrvi7"]
+[ext_resource type="AudioStream" uid="uid://c6ei7f5tacccf" path="res://assets/audios/SFX/Skills/SuperCharge/Supercharge1.mp3" id="2_25d6a"]
+[ext_resource type="AudioStream" uid="uid://w3tvm24lqudb" path="res://assets/audios/SFX/Skills/SuperCharge/Supercharge2.mp3" id="3_rs338"]
+[ext_resource type="AudioStream" uid="uid://c8xn0t35pbg1y" path="res://assets/audios/SFX/Skills/SuperCharge/Supercharge3.mp3" id="4_i8uy1"]
 
 [node name="SuperCharge" type="Node" unique_id=1304615714]
 script = ExtResource("1_jrvi7")
+supercharge_sounds = Array[AudioStream]([ExtResource("2_25d6a"), ExtResource("3_rs338"), ExtResource("4_i8uy1")])
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1161403702]
+bus = &"SFX"

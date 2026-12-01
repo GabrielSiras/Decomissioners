@@ -45,6 +45,19 @@ var stored_metal: int = 0
 @export var pre_game_controller: Node
 var level_finished: bool = false
 
+@export_category("Audio")
+@export var train_loops: Array[AudioStream] = []
+@export var min_pitch: float = 0.75
+@export var max_pitch: float = 1.0
+@export var avoid_repeat_loop: bool = true
+@export var min_speed_db: float = -5.0
+
+@onready var train_loop_player: AudioStreamPlayer = $TrainLoopPlayer
+
+var _last_loop: AudioStream
+var _loop_was_silent: bool = true
+var _pending_loop_swap: bool = false
+
 @onready var level_gates: Array = get_tree().get_nodes_in_group("Level Gates")
 @onready var current_gate: Gate = level_gates[0]
 @export var current_gate_index: int = 0
@@ -90,6 +103,13 @@ func _ready() -> void:
 	_setup_wagon_count()
 	_setup_health_bars()
 	current_speed = max_speed * current_speed_factor
+	
+	if is_instance_valid(train_loop_player):
+		train_loop_player.bus = "SFX"
+		train_loop_player.volume_db = -45.0
+		_pick_next_train_loop()
+		if train_loop_player.stream != null and not train_loop_player.playing:
+			train_loop_player.play()
 	
 	if is_instance_valid(destination_node):
 		total_distance = start_position.distance_to(destination_node.global_position)
@@ -260,7 +280,67 @@ func _physics_process(delta: float) -> void:
 	if not pregame and global_position.distance_to(current_gate.global_position) - 5 <= brake_distance * current_speed_factor and approaching_gate == true:
 		brake_at_gate()
 	
+	_update_train_loop_audio(delta, actual_speed)
 	_update_progress()
+
+func _update_train_loop_audio(delta: float, actual_speed: float) -> void:
+	if not is_instance_valid(train_loop_player):
+		return
+	if train_loop_player.stream == null and train_loops.is_empty():
+		return
+
+	var speed_ratio: float = clampf(actual_speed / max_speed, 0.0, 1.0) if max_speed > 0.0 else 0.0
+	train_loop_player.pitch_scale = lerpf(min_pitch, max_pitch, speed_ratio)
+
+	var target_db: float
+	if _pending_loop_swap or actual_speed <= 0.05:
+		target_db = -45.0
+	else:
+		target_db = lerpf(min_speed_db, 0.0, speed_ratio)
+	
+	train_loop_player.volume_db = lerpf(train_loop_player.volume_db, target_db, delta * 8.0)
+
+	var is_silent: bool = train_loop_player.volume_db <= -42.0
+
+	if _pending_loop_swap and is_silent:
+		_pending_loop_swap = false
+		_pick_next_train_loop()
+		_loop_was_silent = true
+	elif _loop_was_silent and not is_silent and actual_speed > 0.05:
+		if not train_loop_player.playing:
+			train_loop_player.play()
+		_loop_was_silent = false
+		_pick_next_train_loop()
+
+	if is_silent:
+		_loop_was_silent = true
+
+func _pick_next_train_loop() -> void:
+	if not is_instance_valid(train_loop_player) or train_loop_player.stream == null and train_loops.is_empty():
+		return
+
+	var valid: Array[AudioStream] = train_loops.filter(func(s): return s != null)
+	if valid.is_empty():
+		return
+
+	var pool: Array[AudioStream] = valid
+	if avoid_repeat_loop and valid.size() > 1 and _last_loop in valid:
+		pool = valid.filter(func(s): return s != _last_loop)
+
+	var chosen: AudioStream = pool.pick_random()
+	_last_loop = chosen
+
+	if train_loop_player.stream != chosen:
+		var was_playing: bool = train_loop_player.playing
+		train_loop_player.stream = chosen
+		if was_playing:
+			train_loop_player.play(0.0)
+
+
+func stop_train_loop() -> void:
+	_pending_loop_swap = false
+	if is_instance_valid(train_loop_player):
+		train_loop_player.stop()
 
 func get_z_range() -> Vector2:
 	var head_z: float = global_position.z
@@ -369,6 +449,9 @@ func _update_progress() -> void:
 	if current_distance <= 1.2:
 		_on_destination_reached()
 
+func _exit_tree() -> void:
+	stop_train_loop()
+
 func _on_destination_reached() -> void:
 	if level_finished:
 		return
@@ -376,7 +459,7 @@ func _on_destination_reached() -> void:
 
 	GameProgress.complete_level(level_id)
 	CheckpointManager.clear()
-
+	stop_train_loop()
 	var win_menu_scene = load("res://scenes/UI-UX/UI/MENUs/WinMenu.tscn")
 	if win_menu_scene:
 		var win_menu_instance = win_menu_scene.instantiate()
@@ -506,6 +589,7 @@ func take_damage(amount: int, penetration: float = 1.0) -> void:
 		die()
 
 func die() -> void:
+	stop_train_loop()
 	if is_dead:
 		return
 	is_dead = true
@@ -556,7 +640,8 @@ func brake_at_gate() -> void:
 	speed_lever.v_slider.value -= 0.05
 	speed_lever.visible = false
 
-	if current_speed_factor == 0.0:
+	if current_speed_factor <= 0.01:
+		_pending_loop_swap = true
 		level_spawner.current_phase_index += 1
 		level_spawner.set_phase(level_spawner.current_phase_index)
 		approaching_gate = false
