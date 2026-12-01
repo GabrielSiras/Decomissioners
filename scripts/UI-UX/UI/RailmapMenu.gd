@@ -23,6 +23,7 @@ func _ready() -> void:
 	if menu_music != null:
 		MusicManager.play_track(menu_music)
 	
+	_apply_locks()
 	#factory_button.toggled.connect(_on_biome_button_toggled.bind(factory_panel))
 	#junkyard_button.toggled.connect(_on_biome_button_toggled.bind(junkyard_panel))
 	#wastes_button.toggled.connect(_on_biome_button_toggled.bind(wastes_panel))

@@ -6,7 +6,7 @@
 [ext_resource type="LabelSettings" uid="uid://d0yf8g7u342ts" path="res://assets/UI/labels/header_label.tres" id="3_v4qmk"]
 [ext_resource type="Texture2D" uid="uid://d36ssnahnja6o" path="res://assets/Icons/upgrade.png" id="4_am2aq"]
 [ext_resource type="Texture2D" uid="uid://d0647wsi7h6r0" path="res://assets/Icons/MENU.png" id="5_o4jfh"]
-[ext_resource type="AudioStream" uid="uid://bx14y21m2inok" path="res://assets/audios/Musics/MainMenu/background-main-menu.mp3" id="7_o4jfh"]
+[ext_resource type="AudioStream" uid="uid://b0q2qb2g6dnak" path="res://assets/audios/Musics/MainMenu/background-main-menu.mp3" id="7_o4jfh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o4jfh"]
 bg_color = Color(0.2627451, 0.30588236, 0.32156864, 1)
@@ -99,10 +99,10 @@ theme_override_constants/margin_bottom = 50
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="ColorRect/MarginContainer" unique_id=2125746242]
 layout_mode = 2
-theme_override_constants/separation = 40
+theme_override_constants/separation = 80
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer2" unique_id=1755097140]
-custom_minimum_size = Vector2(0, 75)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme_override_constants/separation = 30
 metadata/_edit_use_anchors_ = true
@@ -110,7 +110,6 @@ metadata/_edit_use_anchors_ = true
 [node name="Label" type="Label" parent="ColorRect/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=1270681628]
 layout_mode = 2
 size_flags_horizontal = 2
-size_flags_vertical = 8
 size_flags_stretch_ratio = 2.09
 text = "RAILMAP"
 label_settings = ExtResource("3_v4qmk")
@@ -118,9 +117,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ResearchButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=1060498732]
-custom_minimum_size = Vector2(80, 0)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 size_flags_horizontal = 8
+size_flags_vertical = 4
 theme_override_font_sizes/font_size = 30
 icon = ExtResource("4_am2aq")
 icon_alignment = 1
@@ -128,9 +128,10 @@ expand_icon = true
 metadata/_edit_use_anchors_ = true
 
 [node name="ReturnButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer2/HBoxContainer" unique_id=54558216]
-custom_minimum_size = Vector2(80, 0)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 size_flags_horizontal = 8
+size_flags_vertical = 4
 theme_override_font_sizes/font_size = 30
 icon = ExtResource("5_o4jfh")
 icon_alignment = 1
@@ -145,12 +146,14 @@ size_flags_vertical = 3
 theme_override_constants/separation = 10
 
 [node name="BiomeButtons" type="VBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer2/PanelContainer" unique_id=1497948971]
+custom_minimum_size = Vector2(550, 0)
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 10
+size_flags_vertical = 2
+theme_override_constants/separation = 50
 
 [node name="FactoryButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer2/PanelContainer/BiomeButtons" unique_id=1428535782]
+custom_minimum_size = Vector2(0, 350)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_hover_pressed_color = Color(0.4627451, 0.4627451, 0.4627451, 1)
@@ -162,6 +165,7 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_am2aq")
 text = "Factory"
 
 [node name="JunkyardButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer2/PanelContainer/BiomeButtons" unique_id=1078319801]
+custom_minimum_size = Vector2(0, 350)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_hover_pressed_color = Color(0.4627451, 0.4627451, 0.4627451, 1)
@@ -173,6 +177,7 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_am2aq")
 text = "Junkyard"
 
 [node name="WastesButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer2/PanelContainer/BiomeButtons" unique_id=472258507]
+custom_minimum_size = Vector2(0, 350)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_hover_pressed_color = Color(0.4627451, 0.4627451, 0.4627451, 1)

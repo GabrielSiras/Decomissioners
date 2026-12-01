@@ -25,7 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://ct4xfmlm2dtrr" path="res://assets/Icons/Blast.png" id="16_5upic"]
 [ext_resource type="Texture2D" uid="uid://c17h6xvrchaof" path="res://assets/Icons/Inc.png" id="17_q47jx"]
 [ext_resource type="FontFile" uid="uid://doiekhxatgbyw" path="res://assets/UI/fonts/roboto/Roboto-Regular.ttf" id="21_8fihh"]
-[ext_resource type="AudioStream" uid="uid://bx14y21m2inok" path="res://assets/audios/Musics/MainMenu/background-main-menu.mp3" id="26_mkvk5"]
+[ext_resource type="AudioStream" uid="uid://b0q2qb2g6dnak" path="res://assets/audios/Musics/MainMenu/background-main-menu.mp3" id="26_mkvk5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_di7yt"]
 bg_color = Color(0.2627451, 0.30588236, 0.32156864, 1)
@@ -35,6 +35,29 @@ border_width_right = 20
 border_width_bottom = 50
 border_color = Color(0.16470589, 0.19607843, 0.20784314, 1)
 border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l0f3v"]
+content_margin_top = 14.0
+content_margin_right = 30.0
+bg_color = Color(0.16470589, 0.19607843, 0.20784314, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(1, 0.28333336, 0.13999999, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_6jw50"]
+font = ExtResource("5_l0f3v")
+font_size = 55
+font_color = Color(1, 0.28333336, 0.13999999, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.50980395)
+shadow_offset = Vector2(0, 0)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7th88"]
 
@@ -76,29 +99,6 @@ shadow_color = Color(0, 0, 0, 0.49411765)
 shadow_size = 10
 shadow_offset = Vector2(0, 5.01)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l0f3v"]
-content_margin_top = 14.0
-content_margin_right = 30.0
-bg_color = Color(0.16470589, 0.19607843, 0.20784314, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(1, 0.28333336, 0.13999999, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
-corner_detail = 1
-
-[sub_resource type="LabelSettings" id="LabelSettings_6jw50"]
-font = ExtResource("5_l0f3v")
-font_size = 55
-font_color = Color(1, 0.28333336, 0.13999999, 1)
-shadow_size = 0
-shadow_color = Color(0, 0, 0, 0.50980395)
-shadow_offset = Vector2(0, 0)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6jw50"]
 content_margin_top = 50.0
 bg_color = Color(0.16470589, 0.19607843, 0.20784314, 1)
@@ -123,7 +123,7 @@ upgrade_description = NodePath("SelectedUpgradeHUD/DescriptionBoxBG/CenterContai
 upgrade_name = NodePath("SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox/VBoxContainer/UpgradeName")
 research_button = NodePath("SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox/ResearchButton")
 refund_button = NodePath("MarginContainer/VBoxContainer/RefundButton")
-points_label = NodePath("MarginContainer/PointsLabel")
+points_label = NodePath("PointsLabel")
 supercharge_button = NodePath("MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer/Supercharge/SuperchargeButton")
 blast_button = NodePath("MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer/Blast/BlastButton")
 pitch_button = NodePath("MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer/Pitch/PitchButton")
@@ -139,6 +139,21 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_di7yt")
 
+[node name="PointsLabel" type="Label" parent="." unique_id=2105493557]
+custom_minimum_size = Vector2(90, 70)
+layout_mode = 0
+offset_left = 315.0
+offset_top = 100.0
+offset_right = 405.0
+offset_bottom = 174.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_l0f3v")
+text = "0	"
+label_settings = SubResource("LabelSettings_6jw50")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=99916625]
 layout_mode = 1
 anchors_preset = 15
@@ -146,9 +161,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 30
+theme_override_constants/margin_left = 25
 theme_override_constants/margin_top = 90
-theme_override_constants/margin_right = 30
+theme_override_constants/margin_right = 25
 theme_override_constants/margin_bottom = 250
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1187242219]
@@ -159,28 +174,32 @@ theme_override_constants/separation = 30
 metadata/_edit_use_anchors_ = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=402188650]
-custom_minimum_size = Vector2(0, 75)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 theme_override_constants/separation = 30
 
 [node name="MenuTitle" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2012057994]
 layout_mode = 2
 size_flags_horizontal = 2
-size_flags_vertical = 8
 text = "RESEARCH"
 label_settings = ExtResource("3_l0f3v")
+vertical_alignment = 1
 
 [node name="RailmapButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=639453178]
-custom_minimum_size = Vector2(80, 0)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
 theme_override_font_sizes/font_size = 30
 icon = ExtResource("4_5ex6g")
 icon_alignment = 1
 expand_icon = true
 
 [node name="MainMenuButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2133390813]
-custom_minimum_size = Vector2(80, 0)
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
 theme_override_font_sizes/font_size = 30
 icon = ExtResource("5_8fihh")
 icon_alignment = 1
@@ -206,7 +225,7 @@ vertical_alignment = 1
 [node name="GridContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TrainUpgrades/Panel" unique_id=1237069672]
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 10
 
 [node name="Armor" type="PanelContainer" parent="MarginContainer/VBoxContainer/TrainUpgrades/Panel/GridContainer" unique_id=1882147470]
 custom_minimum_size = Vector2(100, 0)
@@ -511,7 +530,7 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
 size_flags_vertical = 8
-theme_override_constants/separation = 0
+theme_override_constants/separation = 10
 
 [node name="Bombardment" type="PanelContainer" parent="MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer" unique_id=937681034]
 custom_minimum_size = Vector2(100, 0)
@@ -843,7 +862,7 @@ vertical_alignment = 1
 [node name="GridContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/TurretUpgrades/Panel" unique_id=1273812129]
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 10
 
 [node name="Machinegun" type="PanelContainer" parent="MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer" unique_id=1745785043]
 custom_minimum_size = Vector2(100, 0)
@@ -1162,17 +1181,6 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 53
 text = "REFUND"
-
-[node name="PointsLabel" type="Label" parent="MarginContainer" unique_id=2105493557]
-custom_minimum_size = Vector2(90, 70)
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 0
-theme_override_styles/normal = SubResource("StyleBoxFlat_l0f3v")
-text = "0	"
-label_settings = SubResource("LabelSettings_6jw50")
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="SelectedUpgradeHUD" type="CanvasLayer" parent="." unique_id=659302412]
 layer = 2
