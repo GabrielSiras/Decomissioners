@@ -36,7 +36,7 @@ stream_1/stream = ExtResource("5_640q7")
 stream_2/stream = ExtResource("6_n86lb")
 
 [node name="BombardmentSkillButton" unique_id=834700005 instance=ExtResource("1_5uwgk")]
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(110, 110)
 offset_left = 14.0
 offset_top = 1050.0
 offset_right = 114.0

@@ -44,7 +44,7 @@ expand_margin_left = 5.0
 expand_margin_right = 5.0
 
 [node name="RepairSkillButton" type="Button" unique_id=834700005 node_paths=PackedStringArray("cost_label")]
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(110, 110)
 offset_right = 88.0
 offset_bottom = 67.0
 theme = ExtResource("1_djhqt")
@@ -60,10 +60,10 @@ cooldown_time = 20.0
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1992461204]
 layout_mode = 0
-offset_left = 6.0
-offset_top = -59.0
-offset_right = 91.0
-offset_bottom = -6.0
+offset_left = 12.0
+offset_top = -54.0
+offset_right = 97.0
+offset_bottom = -1.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_jqjhf")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=11486181]

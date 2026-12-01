@@ -37,7 +37,7 @@ stream_2/stream = ExtResource("7_4ddpu")
 
 [node name="BlackPitchSkillButton" unique_id=834700005 node_paths=PackedStringArray("pitch_skill_node") instance=ExtResource("1_sb3mo")]
 visible = false
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(110, 110)
 offset_left = 32.0
 offset_top = 960.0
 offset_right = 52.0

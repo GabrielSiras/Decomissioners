@@ -3,7 +3,7 @@ extends TurretBase
 
 @export_category("Configurações de Repulsão")
 @export var push_force: float = 25.0
-@export var arc_angle_degrees: float = 180.0
+@export var arc_angle_degrees: float = 2.0
 @export var push_straight_forward: bool = true
 @export var blast_vfx_scene: PackedScene
 

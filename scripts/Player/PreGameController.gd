@@ -6,6 +6,7 @@ signal game_started
 @export var train: TrainHead
 @export var spawner: EnemySpawner
 @export var speed_lever: SpeedLever
+@export var skill_box: GridContainer
 @export var start_button: Button
 @export var research_button: Button
 @export var pregame_buttons_box: VBoxContainer
@@ -53,6 +54,7 @@ func _begin(from_pregame: bool) -> void:
 	train.pregame = false
 	_set_skills_locked(false)
 	speed_lever.visible = true
+	skill_box.visible = true
 	speed_lever.v_slider.editable = true
 	if from_pregame:
 		speed_lever.v_slider.value = initial_speed_factor
@@ -88,6 +90,7 @@ func _pregame_on() -> void:
 	train.pregame = true
 	spawner.stop_spawning()
 	speed_lever.visible = false
+	skill_box.visible = false
 	_set_skills_locked(true)
 
 	pregame_buttons_box.visible = true

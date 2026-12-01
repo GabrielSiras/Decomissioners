@@ -5,18 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://bcggj18vg8wbj" path="res://assets/Icons/ScrapMetal.png" id="3_xdhhr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ftbm1"]
-content_margin_top = 10.0
-bg_color = Color(0.16470589, 0.19607843, 0.20784314, 1)
-border_width_left = 7
-border_width_top = 7
-border_width_right = 7
-border_width_bottom = 7
-border_color = Color(0.2627451, 0.30588236, 0.32156864, 1)
-border_blend = true
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
+content_margin_top = 15.0
+bg_color = Color(0.16589999, 0.19824, 0.21, 0.78431374)
+border_width_top = 12
+border_width_bottom = 15
+border_color = Color(0.9399119, 0.99025285, 1.0215458, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 corner_detail = 1
 expand_margin_left = 5.0
 expand_margin_right = 5.0
@@ -30,10 +27,10 @@ metal_label = NodePath("PanelContainer/VBoxContainer/MetalLabel")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=465673613]
 layout_mode = 0
-offset_left = 14.0
-offset_top = 10.0
-offset_right = 132.0
-offset_bottom = 182.0
+offset_left = 6.9647403
+offset_top = 2.0000005
+offset_right = 145.22127
+offset_bottom = 195.0343
 scale = Vector2(0.69461644, 0.69461644)
 theme_override_styles/panel = SubResource("StyleBoxFlat_ftbm1")
 
@@ -42,13 +39,14 @@ layout_mode = 2
 size_flags_vertical = 4
 
 [node name="Icon" type="TextureRect" parent="PanelContainer/VBoxContainer" unique_id=1705674057]
+custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
-size_flags_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
 texture = ExtResource("3_xdhhr")
-expand_mode = 4
 
 [node name="MetalLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=2099505032]
 layout_mode = 2
-theme_override_font_sizes/font_size = 50
+theme_override_font_sizes/font_size = 70
 horizontal_alignment = 1
 vertical_alignment = 1
