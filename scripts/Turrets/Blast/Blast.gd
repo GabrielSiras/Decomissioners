@@ -3,7 +3,7 @@ extends TurretBase
 
 @export_category("Configurações de Repulsão")
 @export var push_force: float = 25.0
-@export var arc_angle_degrees: float = 2.0
+@export var arc_angle_degrees: float = 30.0
 @export var push_straight_forward: bool = true
 @export var blast_vfx_scene: PackedScene
 
@@ -15,6 +15,7 @@ extends TurretBase
 @export var stun_chance_per_level: Array[float] = [0.30, 0.40, 0.50]
 @export var stun_duration_per_level: Array[float] = [1.0, 1.5, 2.0]
 @export var push_force_per_level: Array[float] = [10.0, 14.0, 18.0]
+@export var arc_angle_per_level: Array[float] = [30.0, 90.0, 150.0]
 
 func _ready() -> void:
 	super._ready()
@@ -28,6 +29,7 @@ func set_level(lvl: int) -> void:
 	stun_chance = stun_chance_per_level[mini(i, stun_chance_per_level.size() - 1)]
 	stun_duration = stun_duration_per_level[mini(i, stun_duration_per_level.size() - 1)]
 	push_force = push_force_per_level[mini(i, push_force_per_level.size() - 1)]
+	arc_angle_degrees = arc_angle_per_level[mini(i, arc_angle_per_level.size() - 1)]
 
 func shoot() -> void:
 	var forward_dir: Vector3 = -global_transform.basis.z
