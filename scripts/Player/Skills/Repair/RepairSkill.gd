@@ -6,8 +6,21 @@ signal cancelled
 
 @export var pick_radius_px: float = 90.0
 
+@export_category("Áudio")
+@export var repair_sounds: Array[AudioStream] = []
+@export var min_pitch: float = 0.95
+@export var max_pitch: float = 1.05
+@export var avoid_repeat: bool = true
+
+@onready var sfx_player: AudioStreamPlayer = $SfxPlayer
+
 var targeting: bool = false
 var train: Node3D
+var _last_sound: AudioStream
+
+func _ready() -> void:
+	if is_instance_valid(sfx_player):
+		sfx_player.bus = "SFX"
 
 func get_cost() -> int:
 	return int(UpgradeManager.pick(UpgradeManager.REPAIR_COST, "Repair"))
@@ -39,7 +52,27 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	var amount: float = UpgradeManager.pick(UpgradeManager.REPAIR_HEAL, "Repair")
 	target.health += amount
+	_play_random_repair_sfx()
 	skill_executed.emit()
+
+func _play_random_repair_sfx() -> void:
+	if not is_instance_valid(sfx_player):
+		return
+
+	var valid: Array[AudioStream] = repair_sounds.filter(func(s): return s != null)
+	if valid.is_empty():
+		return
+
+	var pool: Array[AudioStream] = valid
+	if avoid_repeat and valid.size() > 1 and _last_sound in valid:
+		pool = valid.filter(func(s): return s != _last_sound)
+
+	var chosen: AudioStream = pool.pick_random()
+	_last_sound = chosen
+
+	sfx_player.stream = chosen
+	sfx_player.pitch_scale = randf_range(min_pitch, max_pitch)
+	sfx_player.play()
 
 func _pick_target(screen_pos: Vector2) -> Node3D:
 	var camera := get_viewport().get_camera_3d()
