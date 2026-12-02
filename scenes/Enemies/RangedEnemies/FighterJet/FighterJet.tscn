@@ -31,9 +31,9 @@ separation_strength = 10.0
 attack_range = 12.0
 attack_cooldown = 1.0
 ranged_damage = 2
-max_health = 450
+max_health = 800
 current_armor = 0
-metal_reward = 150
+metal_reward = 50
 
 [node name="Model3D" parent="." index="0" unique_id=172292072 instance=ExtResource("1_cga4l")]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0, 0)

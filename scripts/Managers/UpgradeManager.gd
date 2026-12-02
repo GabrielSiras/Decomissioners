@@ -57,7 +57,7 @@ const PREVIEW := {
 
 # do train
 const ARMOR_PEN_REDUCTION := [0.0, 0.2, 0.40, 0.60]
-const MAGNETISM_BONUS     := [0.0, 0.15, 0.30, 0.50]
+const MAGNETISM_BONUS     := [0.0, 0.1, 0.20, 0.30]
 const TRANSMISSION_POWER  := [5, 6, 7, 8, 9]
 const WAGON_LIMIT         := [1, 2, 3, 4, 5]
 
@@ -67,12 +67,12 @@ const BOMB_RADIUS_MULT := [1.0, 1.2, 1.4]
 
 const PITCH_SLOW       := [0.2, 0.35, 0.5]
 
-const SUPER_DURATION   := [5.0, 7.0, 9.0]
+const SUPER_DURATION   := [5.0, 7.5, 10.0]
 const SUPER_ATK_SPEED  := [1.2, 1.35, 1.5]
 const SUPER_DAMAGE_MULT := [1.1, 1.2, 1.3]
 
-const REPAIR_HEAL     := [450, 600, 750]
-const REPAIR_COST     := [40, 35, 30]
+const REPAIR_HEAL     := [500, 600, 700]
+const REPAIR_COST     := [50, 45, 40]
 const REPAIR_COOLDOWN := [22.0, 20.0 , 18.0]
 
 func level(key: String) -> int:

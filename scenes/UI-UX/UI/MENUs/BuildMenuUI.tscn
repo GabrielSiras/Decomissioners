@@ -14,7 +14,7 @@
 [ext_resource type="FontFile" uid="uid://c34b66ybs5sm4" path="res://assets/UI/fonts/roboto/Roboto-Black.ttf" id="7_k5mlk"]
 
 [node name="BuildMenuUI" type="Control" unique_id=1796876524]
-z_index = 1
+z_index = 3
 layout_mode = 3
 anchors_preset = 0
 theme = ExtResource("1_1vjus")

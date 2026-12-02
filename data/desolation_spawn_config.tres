@@ -15,7 +15,7 @@ metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 [sub_resource type="Resource" id="Resource_rmqsa"]
 script = ExtResource("1_xt1e2")
 phase_name = "Track1"
-spawn_interval = 10.0
+spawn_interval = 8.0
 entries = Array[ExtResource("2_rmqsa")]([SubResource("Resource_maukv")])
 metadata/_custom_type_script = "uid://chglphm85ewn7"
 
