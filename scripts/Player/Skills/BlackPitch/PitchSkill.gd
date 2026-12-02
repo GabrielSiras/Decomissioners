@@ -3,7 +3,7 @@ extends Node3D
 
 signal skill_finished
 
-@export var stream_duration: float = 5.0
+@export var stream_duration: float = 5.0 #aqui douglas <<
 @export var tail_time: float = 3.0 
 
 var is_running: bool = false
@@ -21,10 +21,13 @@ func execute_skill(train_head: Node3D) -> void:
 
 	_set_particles(markers, true)
 	_set_zones(markers, true)
+	print("pitch ligou: ", Time.get_ticks_msec())
 	await get_tree().create_timer(stream_duration).timeout
+	print("pitch parou jato: ", Time.get_ticks_msec())
 	_set_particles(markers, false)
 
 	await get_tree().create_timer(tail_time).timeout
+	print("pitch parou zona: ", Time.get_ticks_msec())
 	_set_zones(markers, false)
 	is_running = false
 	skill_finished.emit()

@@ -21,11 +21,20 @@ var health_bar: HealthBarUI = null
 var _bar_world_offset: Vector3 = Vector3(0, 1.8, 0)
 @export var screen_offset_pixels: float = 64.0
 
+@export_group("Áudio")
+@export var death_sounds: Array[AudioStream] = []
+@export var min_death_pitch: float = 0.90
+@export var max_death_pitch: float = 1.12
+
+static var _last_death_sound: AudioStream
+
+@onready var death_sfx_player: AudioStreamPlayer = get_node_or_null("DeathSfxPlayer")
 @onready var current_health: int = max_health
 @export var armor_penetration: float = 0.5
 var knockback_velocity: Vector3 = Vector3.ZERO
 @export var knockback_friction: float = 30.0
 
+var is_dead: bool = false
 var is_armor_debuffed: bool = false
 var original_armor: int = 0
 var debuff_timer_left: float = 0.0
@@ -181,7 +190,7 @@ func _remove_armor_debuff() -> void:
 		current_armor = original_armor
 
 func take_damage(amount: int) -> void:
-	if current_health <= 0:
+	if current_health <= 0 or is_dead:
 		return
 
 	var armor_reduction_percent: float = clamp(current_armor, 0, 100) / 100.0
@@ -195,7 +204,7 @@ func take_damage(amount: int) -> void:
 		die()
 
 func take_damage_with_pen(amount: int, armor_pen: float) -> void:
-	if current_health <= 0:
+	if current_health <= 0 or is_dead:
 		return
 
 	var effective_armor: float = current_armor * (1.0 - armor_pen)
@@ -209,5 +218,34 @@ func take_damage_with_pen(amount: int, armor_pen: float) -> void:
 		die()
 
 func die() -> void:
+	if is_dead:
+		return
+	is_dead = true
+	_play_death_sfx()
 	MetalManager.add_metal(metal_reward)
 	queue_free()
+
+func _play_death_sfx() -> void:
+	if not is_instance_valid(death_sfx_player):
+		return
+
+	var valid: Array[AudioStream] = death_sounds.filter(func(s): return s != null)
+	if valid.is_empty():
+		return
+
+	var pool: Array[AudioStream] = valid
+	if valid.size() > 1 and _last_death_sound in valid:
+		pool = valid.filter(func(s): return s != _last_death_sound)
+
+	var chosen: AudioStream = pool.pick_random()
+	_last_death_sound = chosen
+
+	var current_scene := get_tree().current_scene
+	if is_instance_valid(current_scene):
+		death_sfx_player.reparent(current_scene, true)
+
+	death_sfx_player.bus = "SFX"
+	death_sfx_player.stream = chosen
+	death_sfx_player.pitch_scale = randf_range(min_death_pitch, max_death_pitch)
+	death_sfx_player.finished.connect(death_sfx_player.queue_free)
+	death_sfx_player.play()
