@@ -9,8 +9,11 @@
 [ext_resource type="AudioStream" uid="uid://1jy1rbf1totm" path="res://assets/audios/SFX/Train/Loops/trainloop2.mp3" id="5_0qs7v"]
 [ext_resource type="ArrayMesh" uid="uid://t3lb1k1uvd30" path="res://assets/VFX Textures/PitchPuddle.obj" id="6_f7wff"]
 [ext_resource type="AudioStream" uid="uid://dpklkft1gaekt" path="res://assets/audios/SFX/Train/Loops/trainloop3.mp3" id="6_vya3o"]
+[ext_resource type="AudioStream" uid="uid://bmyquttifwyar" path="res://assets/audios/SFX/UI/Checkpoint/Checkpoint1.mp3" id="7_d8opo"]
 [ext_resource type="Script" uid="uid://jqr2plejfl1v" path="res://scripts/Player/Skills/BlackPitch/PitchZone.gd" id="7_nyxcj"]
 [ext_resource type="PackedScene" uid="uid://dlcyabpe8swhj" path="res://assets/models/Train/TrainCabinUpdated.glb" id="8_nf4b6"]
+[ext_resource type="AudioStream" uid="uid://bjreng3i8qct6" path="res://assets/audios/SFX/UI/Checkpoint/Checkpoint2.mp3" id="8_swplb"]
+[ext_resource type="AudioStream" uid="uid://bjvwvc8mek6dk" path="res://assets/audios/SFX/UI/Checkpoint/Checkpoint3.mp3" id="9_ff6sf"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_v5pwx"]
 size = Vector3(2.3468585, 2.0921226, 6.0096235)
@@ -105,6 +108,7 @@ health_bar_scene = ExtResource("2_sktq5")
 brake_vfx_scene = ExtResource("2_wj5ji")
 starting_metal = 150
 train_loops = Array[AudioStream]([ExtResource("4_3p8e2"), ExtResource("5_0qs7v"), ExtResource("6_vya3o")])
+checkpoint_sfx = Array[AudioStream]([ExtResource("7_d8opo"), ExtResource("8_swplb"), ExtResource("9_ff6sf")])
 
 [node name="Model3D" parent="." unique_id=1468624311 instance=ExtResource("2_8tskr")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.045, 0, 0.3973608)
@@ -218,3 +222,5 @@ transform = Transform3D(-3.14722e-08, 0, -0.72, 0, 0.72, 0, 0.72, 0, -3.14722e-0
 
 [node name="TrainLoopPlayer" type="AudioStreamPlayer" parent="." unique_id=1787138080]
 bus = &"SFX"
+
+[node name="CheckPointSFX" type="AudioStreamPlayer" parent="." unique_id=1152980310]

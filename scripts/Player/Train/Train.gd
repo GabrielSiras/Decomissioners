@@ -47,6 +47,9 @@ var level_finished: bool = false
 
 @export_category("Audio")
 @export var train_loops: Array[AudioStream] = []
+@export var checkpoint_sfx: Array[AudioStream] = []
+@onready var checkpoint_sfx_player: AudioStreamPlayer = get_node_or_null("CheckpointSfxPlayer")
+var _last_checkpoint_sfx: AudioStream
 @export var min_pitch: float = 0.75
 @export var max_pitch: float = 1.0
 @export var avoid_repeat_loop: bool = true
@@ -260,7 +263,9 @@ func _make_energy_bar(owner_node: Node, layer: Node) -> void:
 	_prepare_bar(bar)
 	bar.custom_minimum_size.y = 4
 	bar.size.y = 8
-	bar.modulate = Color(1.0, 0.208, 0.0, 1.0)
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color(1.0, 0.378, 0.176, 1.0)
+	bar.add_theme_stylebox_override("fill", fill)
 	bar.init_health(float(owner_node.energy_capacity()))
 	bar.health = float(owner_node.free_energy())
 	owner_node.energy_bar = bar
@@ -655,6 +660,8 @@ func brake_at_gate() -> void:
 		await get_tree().create_timer(gate_wait_time).timeout
 		if not is_inside_tree() or is_dead:
 			return
+		
+		_play_checkpoint_sfx()
 
 		if is_instance_valid(checkpoint_indicator):
 			checkpoint_indicator.show_done_then_reward("+3 Researchs Points")
@@ -689,6 +696,26 @@ func brake_at_gate() -> void:
 		CheckpointManager.save_checkpoint(self)
 		GameProgress.save_progress()
 		speed_lever.v_slider.editable = true
+
+func _play_checkpoint_sfx() -> void:
+	if not is_instance_valid(checkpoint_sfx_player):
+		return
+
+	var valid: Array[AudioStream] = checkpoint_sfx.filter(func(s): return s != null)
+	if valid.is_empty():
+		return
+
+	var pool: Array[AudioStream] = valid
+	if valid.size() > 1 and _last_checkpoint_sfx in valid:
+		pool = valid.filter(func(s): return s != _last_checkpoint_sfx)
+
+	var chosen: AudioStream = pool.pick_random()
+	_last_checkpoint_sfx = chosen
+
+	checkpoint_sfx_player.bus = "SFX"
+	checkpoint_sfx_player.stream = chosen
+	checkpoint_sfx_player.pitch_scale = randf_range(0.96, 1.04)
+	checkpoint_sfx_player.play()
 
 func energy_capacity() -> int:
 	return UpgradeManager.transmission_power()
