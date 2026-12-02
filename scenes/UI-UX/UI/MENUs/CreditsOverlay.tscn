@@ -4,7 +4,7 @@
 [ext_resource type="Theme" uid="uid://cishgontb2yga" path="res://assets/UI/themes/main_theme.tres" id="2_4g25d"]
 [ext_resource type="LabelSettings" uid="uid://d0yf8g7u342ts" path="res://assets/UI/labels/header_label.tres" id="3_nq3ri"]
 [ext_resource type="FontFile" uid="uid://c34b66ybs5sm4" path="res://assets/UI/fonts/roboto/Roboto-Black.ttf" id="4_nq3ri"]
-[ext_resource type="FontFile" uid="uid://dqwk8wrul1clt" path="res://assets/UI/fonts/cnrgn_army/CNRGN-Army.ttf" id="5_nq3ri"]
+[ext_resource type="FontFile" uid="uid://doiekhxatgbyw" path="res://assets/UI/fonts/roboto/Roboto-Regular.ttf" id="5_nq3ri"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jw2xf"]
 content_margin_top = 10.0
@@ -94,7 +94,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_7th88")
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_fonts/font = ExtResource("5_nq3ri")
-theme_override_font_sizes/font_size = 42
+theme_override_font_sizes/font_size = 32
 text = "Soundtracks by:
 ONECinematicStudio,
 LEO_MUSIC_PRODUCTION,

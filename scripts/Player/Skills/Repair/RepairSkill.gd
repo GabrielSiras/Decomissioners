@@ -55,7 +55,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	target.health += amount
 	_play_random_repair_sfx()
 	skill_executed.emit()
-	print(amount)
 
 func _play_random_repair_sfx() -> void:
 	if not is_instance_valid(sfx_player):

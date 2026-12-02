@@ -4,7 +4,7 @@ extends Control
 @export var spinner: LoadingSpinner
 @export var label: Label
 @export var fade_time: float = 0.3
-@export var reward_time: float = 2.0
+@export var reward_time: float = 3.0
 @export var done_time: float = 1.2
 
 var tween: Tween
@@ -15,7 +15,7 @@ func _ready() -> void:
 
 func show_waiting() -> void:
 	spinner.visible = true
-	label.text = "Waiting..."
+	label.text = "Opening gate"
 	_fade_in()
 
 func show_done_then_reward(reward_text: String = "") -> void:

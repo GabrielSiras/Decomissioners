@@ -1,6 +1,8 @@
 class_name EnemySpawner
 extends Node3D
 
+signal retry_spawn
+
 @export_category("Referências")
 @export var terrain_manager: TerrainManager
 @export var main_target: Node3D
@@ -98,8 +100,15 @@ func _spawn(entry: SpawnEntry) -> void:
 		var lane_side: float = [-1.0, 1.0].pick_random()
 		t.origin.x = main_target.global_position.x + lane_side * randf_range(entry.lane_min_x, entry.lane_max_x)
 
+		
 	enemy.transform = t
 	get_parent().add_child(enemy)
+	
+	if enemy.global_position.z <= main_target.current_gate.global_position.z + 20.0 \
+	and (entry.scene.get_state().get_path() == "res://scenes/Enemies/RangedEnemies/AAA/AAA.tscn"\
+	or entry.scene.get_state().get_path() == "res://scenes/Enemies/MeeleEnemies/Opressor/Opressor.tscn"):
+		enemy.queue_free()
+		retry_spawn.emit()
 
 func start_spawning() -> void:
 	spawn_timer.start()
@@ -129,4 +138,5 @@ func _get_chunk_spawn_transform() -> Transform3D:
 
 	var side_x = [-6.0, 6.0].pick_random() + randf_range(-1.0, 1.0)
 	var spawn_z = train_z - randf_range(min_spawn_distance, max_spawn_distance)
+	
 	return Transform3D(Basis(), Vector3(side_x, 0.5, spawn_z))

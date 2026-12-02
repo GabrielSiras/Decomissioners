@@ -10,7 +10,7 @@ rings = 3
 
 [node name="Bombardment" type="Node3D" unique_id=1233679808]
 script = ExtResource("1_8y1h5")
-damage = 60
+damage = 50
 damage_radius = 2.5
 explosion_effect_scene = ExtResource("2_xga24")
 

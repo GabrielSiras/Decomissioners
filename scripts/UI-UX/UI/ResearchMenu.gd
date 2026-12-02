@@ -1,17 +1,25 @@
 extends Control
 
 @export var selected_upgrade_hud: CanvasLayer
+@export var default_level_path: String = "res://scenes/Levels/Level01.tscn"
 @export_category("Labels and Buttons")
 @export var upgrade_description: Label
 @export var upgrade_name: Label
 @export var research_button: Button
 @export var refund_button: Button
 @export var points_label: Label
+@export var continue_button: Button
 @export_subgroup("Unlockable Buttons")
 @export var supercharge_button: Button
 @export var blast_button: Button
 @export var pitch_button: Button
 @export var incendiary_button: Button
+
+@onready var level_scenes: Dictionary = {
+	"level01": "res://scenes/Levels/Level01.tscn",
+	"level02": "res://scenes/Levels/Level02.tscn",
+	"level03": "res://scenes/Levels/Level03.tscn",
+}
 
 @export_category("Transição")
 @export var click_delay: float = 0.55
@@ -60,6 +68,8 @@ func _ready() -> void:
 		MusicManager.play_track(menu_music)
 	
 	points_label.text = str(UpgradeManager.research_points)
+	if CheckpointManager.has_any_checkpoint():
+		continue_button.visible = true
 	
 	if GameProgress.is_unlocked("level02"):
 		supercharge_button.disabled = false
@@ -162,6 +172,23 @@ func _on_refund_button_pressed() -> void:
 	_refresh_selected()
 	points_label.text = str(UpgradeManager.research_points)
 	GameProgress.save_progress()
+
+func _resolve_start_scene() -> String:
+	if CheckpointManager.has_any_checkpoint():
+		var id: String = String(CheckpointManager.get_level_id())
+		if level_scenes.has(id):
+			var path: String = String(level_scenes[id])
+			if ResourceLoader.exists(path):
+				return path
+		push_warning("MainMenu: checkpoint aponta para fase desconhecida: " + id)
+	return default_level_path
+
+func _on_continue_pressed() -> void:
+	if CheckpointManager.has_any_checkpoint() and Input.is_key_pressed(KEY_SHIFT):
+		CheckpointManager.clear()
+		_go_to(default_level_path)
+		return
+	_go_to(_resolve_start_scene())
 
 func _turn_off_hud() -> void:
 	selected_upgrade_hud.visible = false

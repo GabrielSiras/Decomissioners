@@ -17,13 +17,20 @@ metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 [sub_resource type="Resource" id="Resource_1vyxp"]
 script = ExtResource("2_4kqkx")
 scene = ExtResource("4_1vyxp")
+weight = 1.5
+metadata/_custom_type_script = "uid://b50kb6ke0c27l"
+
+[sub_resource type="Resource" id="Resource_mkvk5"]
+script = ExtResource("2_4kqkx")
+scene = ExtResource("8_ntr7h")
+weight = 2.0
 metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 
 [sub_resource type="Resource" id="Resource_4kqkx"]
 script = ExtResource("1_qfbif")
 phase_name = "Track1"
 spawn_interval = 8.0
-entries = Array[ExtResource("2_4kqkx")]([SubResource("Resource_mewbe"), SubResource("Resource_1vyxp")])
+entries = Array[ExtResource("2_4kqkx")]([SubResource("Resource_mewbe"), SubResource("Resource_1vyxp"), SubResource("Resource_mkvk5")])
 metadata/_custom_type_script = "uid://chglphm85ewn7"
 
 [sub_resource type="Resource" id="Resource_1rq18"]
@@ -54,13 +61,12 @@ metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 [sub_resource type="Resource" id="Resource_kq0b8"]
 script = ExtResource("2_4kqkx")
 scene = ExtResource("8_ntr7h")
-weight = 2.0
 metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 
 [sub_resource type="Resource" id="Resource_s7rnh"]
 script = ExtResource("1_qfbif")
 phase_name = "Track2"
-spawn_interval = 7.0
+spawn_interval = 6.0
 entries = Array[ExtResource("2_4kqkx")]([SubResource("Resource_d0ugv"), SubResource("Resource_f4e3q"), SubResource("Resource_kq0b8")])
 metadata/_custom_type_script = "uid://chglphm85ewn7"
 
@@ -87,14 +93,14 @@ metadata/_custom_type_script = "uid://chglphm85ewn7"
 [sub_resource type="Resource" id="Resource_ntr7h"]
 script = ExtResource("2_4kqkx")
 scene = ExtResource("3_mewbe")
-weight = 2.0
+weight = 3.0
 mode = 1
 metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 
 [sub_resource type="Resource" id="Resource_hfcnn"]
 script = ExtResource("2_4kqkx")
 scene = ExtResource("8_ntr7h")
-weight = 2.0
+weight = 1.5
 metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 
 [sub_resource type="Resource" id="Resource_eu005"]
@@ -105,7 +111,6 @@ metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 [sub_resource type="Resource" id="Resource_c1hpg"]
 script = ExtResource("1_qfbif")
 phase_name = "Track3"
-spawn_interval = 6.0
 entries = Array[ExtResource("2_4kqkx")]([SubResource("Resource_ntr7h"), SubResource("Resource_hfcnn"), SubResource("Resource_eu005")])
 metadata/_custom_type_script = "uid://chglphm85ewn7"
 
@@ -126,7 +131,7 @@ metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 [sub_resource type="Resource" id="Resource_bu0bc"]
 script = ExtResource("1_qfbif")
 phase_name = "Gate3"
-spawn_interval = 2.0
+spawn_interval = 2.5
 entries = Array[ExtResource("2_4kqkx")]([SubResource("Resource_763ex"), SubResource("Resource_l33nv")])
 metadata/_custom_type_script = "uid://chglphm85ewn7"
 

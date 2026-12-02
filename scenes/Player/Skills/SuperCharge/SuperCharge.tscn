@@ -7,6 +7,7 @@
 
 [node name="SuperCharge" type="Node" unique_id=1304615714]
 script = ExtResource("1_jrvi7")
+cooldown = 20.0
 supercharge_sounds = Array[AudioStream]([ExtResource("2_25d6a"), ExtResource("3_rs338"), ExtResource("4_i8uy1")])
 
 [node name="SfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1161403702]

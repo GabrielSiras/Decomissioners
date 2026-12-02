@@ -11,35 +11,36 @@ size = Vector3(3.628292, 0.6051216, 3.6671295)
 collision_mask = 3
 script = ExtResource("2_cga4l")
 is_flying = true
-side_distance = 6.0
-height_offset = 1.5
-smooth_speed = 5.0
-cruise_speed = 14.0
-turn_rate = 2.2
+side_distance = 5.0
+height_offset = 3.0
+smooth_speed = 16.0
+cruise_speed = 5.0
+turn_rate = 1.8
 stopped_speed_threshold = 1.0
 stopped_time_before_pass = 1.0
 overshoot_front = 25.0
 overshoot_tail = 15.0
-line_lookahead = 12.0
-fire_range = 16.0
+line_lookahead = 2.0
+fire_range = 30.0
 burst_count = 1
-fire_rate = 1.0
-switch_time_min = 3.0
-switch_time_max = 6.0
-separation_radius = 5.0
-separation_strength = 10.0
+fire_rate = 0.0
+switch_time_min = 4.0
+switch_time_max = 8.0
+separation_radius = 7.0
+separation_strength = 6.0
 attack_range = 12.0
-attack_cooldown = 0.33
-ranged_damage = 6
-max_health = 300
+attack_cooldown = 0.1
+ranged_damage = 3
+max_health = 450
 current_armor = 0
 metal_reward = 150
 
 [node name="Model3D" parent="." index="0" unique_id=172292072 instance=ExtResource("1_cga4l")]
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0, 0)
 
 [node name="CollisionShape3D" parent="." index="1" unique_id=1838556396]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11359596, 0)
+transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0.11359596, 0)
 shape = SubResource("BoxShape3D_7pe3l")
 
 [node name="Muzzle" parent="." index="2" unique_id=880355141]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05872476, 0.008116186, 2.06641)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05872476, 0.008116186, 1.3380055)

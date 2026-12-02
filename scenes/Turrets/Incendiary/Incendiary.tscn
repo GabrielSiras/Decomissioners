@@ -21,8 +21,8 @@ projectile_scene = null
 upgrade_key = "Incendiary"
 level_models = [NodePath("ModelT1"), NodePath("ModelT2"), NodePath("ModelT3")]
 damage_per_level = Array[int]([1, 2, 3])
-fire_rate_per_level = Array[float]([0.15, 0.15, 0.15])
-cost_per_level = Array[int]([80, 145, 260])
+fire_rate_per_level = Array[float]([0.14, 0.14, 0.14])
+cost_per_level = Array[int]([100, 180, 320])
 penetration_per_level = Array[float]([1.0, 1.0, 1.0])
 
 [node name="CollisionShape3D" parent="RangeArea" parent_id_path=PackedInt32Array(615499785) index="0" unique_id=1991760536]

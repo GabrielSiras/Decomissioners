@@ -222,7 +222,7 @@ func die() -> void:
 		return
 	is_dead = true
 	_play_death_sfx()
-	MetalManager.add_metal(metal_reward)
+	MetalManager.add_metal(metal_reward * UpgradeManager.magnetism_mult())
 	queue_free()
 
 func _play_death_sfx() -> void:

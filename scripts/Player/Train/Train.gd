@@ -546,7 +546,6 @@ func demolish_turret_at_slot(target_slot: Node3D) -> void:
 	if not slots_status.has(target_slot) or slots_status[target_slot] == null:
 		return
 		
-	print(slots_status[target_slot])
 	var turret_instance = slots_status[target_slot]
 	var refund_amount: int = 0
 	if "build_cost" in turret_instance:
@@ -675,6 +674,7 @@ func brake_at_gate() -> void:
 		
 		level_spawner.current_phase_index += 1
 		level_spawner.set_phase(level_spawner.current_phase_index)
+		spawner_phase_index = level_spawner.current_phase_index
 		
 		if current_gate_index < level_gates.size():
 			current_gate = level_gates[current_gate_index]

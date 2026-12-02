@@ -36,7 +36,7 @@ metadata/_custom_type_script = "uid://chglphm85ewn7"
 [sub_resource type="Resource" id="Resource_jug21"]
 script = ExtResource("2_4ipcg")
 scene = ExtResource("3_8hut1")
-weight = 2.0
+weight = 3.0
 mode = 1
 metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 
@@ -51,6 +51,7 @@ metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 script = ExtResource("2_4ipcg")
 scene = ExtResource("6_7g5mn")
 mode = 2
+use_lane = false
 metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 
 [sub_resource type="Resource" id="Resource_md2rx"]
@@ -82,6 +83,7 @@ metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 script = ExtResource("2_4ipcg")
 scene = ExtResource("6_7g5mn")
 mode = 2
+use_lane = false
 metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 
 [sub_resource type="Resource" id="Resource_x6meg"]
@@ -109,6 +111,7 @@ metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 script = ExtResource("2_4ipcg")
 scene = ExtResource("6_7g5mn")
 mode = 2
+use_lane = false
 metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 
 [sub_resource type="Resource" id="Resource_1wk6c"]
@@ -140,6 +143,7 @@ metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 script = ExtResource("2_4ipcg")
 scene = ExtResource("6_7g5mn")
 mode = 2
+use_lane = false
 metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 
 [sub_resource type="Resource" id="Resource_odlye"]
@@ -167,6 +171,7 @@ metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 script = ExtResource("2_4ipcg")
 scene = ExtResource("6_7g5mn")
 mode = 2
+use_lane = false
 metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 
 [sub_resource type="Resource" id="Resource_lctot"]
@@ -199,6 +204,7 @@ metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 script = ExtResource("2_4ipcg")
 scene = ExtResource("6_7g5mn")
 mode = 2
+use_lane = false
 metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 
 [sub_resource type="Resource" id="Resource_a7la5"]
@@ -225,6 +231,7 @@ metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 script = ExtResource("2_4ipcg")
 scene = ExtResource("6_7g5mn")
 mode = 2
+use_lane = false
 metadata/_custom_type_script = "uid://b50kb6ke0c27l"
 
 [sub_resource type="Resource" id="Resource_jyjmh"]

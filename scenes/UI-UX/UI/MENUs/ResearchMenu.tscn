@@ -100,7 +100,7 @@ shadow_size = 10
 shadow_offset = Vector2(0, 5.01)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mkvk5"]
-bg_color = Color(0.25466657, 1, 0.13999999, 1)
+bg_color = Color(1, 0.28235295, 0.14117648, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -121,7 +121,9 @@ shadow_color = Color(0, 0, 0, 0.54901963)
 shadow_size = 20
 shadow_offset = Vector2(0, -10)
 
-[node name="ResearchMenu" type="Control" unique_id=974220128 node_paths=PackedStringArray("selected_upgrade_hud", "upgrade_description", "upgrade_name", "research_button", "refund_button", "points_label", "supercharge_button", "blast_button", "pitch_button", "incendiary_button")]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jofub"]
+
+[node name="ResearchMenu" type="Control" unique_id=974220128 node_paths=PackedStringArray("selected_upgrade_hud", "upgrade_description", "upgrade_name", "research_button", "refund_button", "points_label", "continue_button", "supercharge_button", "blast_button", "pitch_button", "incendiary_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -133,9 +135,10 @@ script = ExtResource("1_y3y1i")
 selected_upgrade_hud = NodePath("SelectedUpgradeHUD")
 upgrade_description = NodePath("SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox/VBoxContainer/UpgradeDescription")
 upgrade_name = NodePath("SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox/VBoxContainer/UpgradeName")
-research_button = NodePath("SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox/ResearchButton")
-refund_button = NodePath("MarginContainer/VBoxContainer/RefundButton")
+research_button = NodePath("SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox/VBoxContainer2/ResearchButton")
+refund_button = NodePath("MarginContainer/VBoxContainer/HBoxContainer2/RefundButton")
 points_label = NodePath("PointsLabel")
+continue_button = NodePath("MarginContainer/VBoxContainer/HBoxContainer2/ContinueButton")
 supercharge_button = NodePath("MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer/Supercharge/SuperchargeButton")
 blast_button = NodePath("MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer/Blast/BlastButton")
 pitch_button = NodePath("MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer/Pitch/PitchButton")
@@ -1194,13 +1197,25 @@ OF ORDER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="RefundButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=2014632315]
-custom_minimum_size = Vector2(200, 100)
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=917428426]
 layout_mode = 2
-size_flags_horizontal = 4
+
+[node name="RefundButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=2014632315]
+custom_minimum_size = Vector2(180, 90)
+layout_mode = 2
+size_flags_horizontal = 6
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 53
 text = "REFUND"
+
+[node name="ContinueButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1545702129]
+visible = false
+custom_minimum_size = Vector2(230, 100)
+layout_mode = 2
+size_flags_horizontal = 6
+theme = ExtResource("7_ja1no")
+theme_override_font_sizes/font_size = 60
+text = "CONTINUE"
 
 [node name="SelectedUpgradeHUD" type="CanvasLayer" parent="." unique_id=659302412]
 layer = 2
@@ -1208,7 +1223,7 @@ visible = false
 
 [node name="DescriptionBoxBG" type="PanelContainer" parent="SelectedUpgradeHUD" unique_id=1738657044]
 anchors_preset = -1
-anchor_top = 0.784375
+anchor_top = 0.775
 anchor_right = 1.0
 anchor_bottom = 1.0015625
 grow_horizontal = 2
@@ -1231,7 +1246,6 @@ size_flags_vertical = 3
 theme_override_constants/separation = 40
 
 [node name="VBoxContainer" type="VBoxContainer" parent="SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox" unique_id=1620511206]
-custom_minimum_size = Vector2(0, 220)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 2.0
@@ -1246,19 +1260,22 @@ vertical_alignment = 1
 uppercase = true
 
 [node name="UpgradeDescription" type="Label" parent="SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox/VBoxContainer" unique_id=1082868166]
-custom_minimum_size = Vector2(250, 170)
+custom_minimum_size = Vector2(250, 220)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 2
 size_flags_stretch_ratio = 2.29
 theme_override_fonts/font = ExtResource("21_8fihh")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 26
 text = "Upgrade does this and that"
 autowrap_mode = 2
 clip_text = true
 text_overrun_behavior = 3
 
-[node name="ResearchButton" type="Button" parent="SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox" unique_id=174398303]
+[node name="VBoxContainer2" type="VBoxContainer" parent="SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox" unique_id=60900135]
+layout_mode = 2
+
+[node name="ResearchButton" type="Button" parent="SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox/VBoxContainer2" unique_id=174398303]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 size_flags_horizontal = 6
@@ -1267,6 +1284,11 @@ theme = ExtResource("7_ja1no")
 theme_override_font_sizes/font_size = 53
 text = "RESEARCH"
 script = ExtResource("3_cpbve")
+
+[node name="PanelContainer" type="PanelContainer" parent="SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox/VBoxContainer2" unique_id=197132117]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_jofub")
 
 [node name="MetalClick" type="AudioStreamPlayer" parent="." unique_id=1088797488]
 stream = ExtResource("3_w8s82")
@@ -1300,5 +1322,6 @@ bus = &"Music"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/RailmapButton" to="." method="_on_railmap_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/RefundButton" to="." method="_on_refund_button_pressed"]
-[connection signal="pressed" from="SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox/ResearchButton" to="SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox/ResearchButton" method="_on_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/RefundButton" to="." method="_on_refund_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/ContinueButton" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox/VBoxContainer2/ResearchButton" to="SelectedUpgradeHUD/DescriptionBoxBG/CenterContainer/DescriptionBox/VBoxContainer2/ResearchButton" method="_on_button_pressed"]
