@@ -105,7 +105,7 @@ func _update_button_text() -> void:
 	btn_upgrade.text = "" 
 	
 	if is_instance_valid(upgrade_label):
-		if st["can"]:
+		if st["can"] or (not st["can"] and st["reason"] == "No metal"):
 			upgrade_label.text = "$%d" % st["cost"]
 		else:
 			upgrade_label.text = st["reason"] if st["reason"] != "" else "MAX"

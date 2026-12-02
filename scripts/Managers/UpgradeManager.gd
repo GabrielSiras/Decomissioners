@@ -65,7 +65,7 @@ const WAGON_LIMIT         := [1, 2, 3, 4, 5]
 const BOMB_DAMAGE_MULT := [1.0, 1.75, 2.5]
 const BOMB_RADIUS_MULT := [1.0, 1.2, 1.4]
 
-const PITCH_SLOW       := [0.2, 0.35, 0.5]
+const PITCH_SLOW       := [0.3, 0.5, 0.7]
 
 const SUPER_DURATION   := [5.0, 7.5, 10.0]
 const SUPER_ATK_SPEED  := [1.2, 1.35, 1.5]

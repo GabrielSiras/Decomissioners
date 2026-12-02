@@ -37,12 +37,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		var ground_pos: Vector3 = _get_touch_ground_position(touch_pos)
 
 		if ground_pos != Vector3.ZERO:
-			if not _check_train_overlap(ground_pos):
+			#if not _check_train_overlap(ground_pos):
 				_execute_attack(ground_pos)
-			else:
-				print("❌ Não é possível bombardear em cima do comboio!")
-				cancelled.emit()
-				queue_free()
+			#else:
+				#print("❌ Não é possível bombardear em cima do comboio!")
+				#cancelled.emit()
+				#queue_free()
 
 func _execute_attack(target_position: Vector3) -> void:
 	global_position = target_position

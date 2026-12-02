@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://d36ssnahnja6o" path="res://assets/Icons/upgrade.png" id="4_am2aq"]
 [ext_resource type="Texture2D" uid="uid://d0647wsi7h6r0" path="res://assets/Icons/MENU.png" id="5_o4jfh"]
 [ext_resource type="AudioStream" uid="uid://b0q2qb2g6dnak" path="res://assets/audios/Musics/MainMenu/background-main-menu.mp3" id="7_o4jfh"]
+[ext_resource type="Texture2D" uid="uid://8rgwnmawuckv" path="res://assets/Textures/lock-128.png" id="7_y3tn0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o4jfh"]
 bg_color = Color(0.2627451, 0.30588236, 0.32156864, 1)
@@ -17,47 +18,90 @@ border_width_bottom = 50
 border_color = Color(0.16470589, 0.19607843, 0.20784314, 1)
 border_blend = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v4qmk"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y3tn0"]
 content_margin_left = 10.0
 content_margin_top = 15.0
 content_margin_right = 10.0
 content_margin_bottom = 0.0
-bg_color = Color(0.16606972, 0.19702041, 0.20826784, 1)
-border_color = Color(0.3665946, 0.3665946, 0.36659458, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
+bg_color = Color(0.11764706, 0.24313726, 0.2901961, 1)
+border_width_top = 20
+border_color = Color(0.25079998, 0.34554666, 0.38, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 corner_detail = 1
 shadow_color = Color(0, 0, 0, 0.49411765)
+shadow_size = 10
+shadow_offset = Vector2(0, 5.01)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nc0ha"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_08ew4"]
 content_margin_left = 10.0
 content_margin_top = 15.0
 content_margin_right = 10.0
 content_margin_bottom = 0.0
-bg_color = Color(0.14295724, 0.17135257, 0.18199974, 1)
-border_color = Color(0.3665946, 0.3665946, 0.36659458, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
+bg_color = Color(0.16649756, 0.19640416, 0.21136045, 1)
+border_width_top = 20
+border_color = Color(0.3647059, 0.3647059, 0.3647059, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 corner_detail = 1
 shadow_color = Color(0, 0, 0, 0.49411765)
+shadow_size = 10
+shadow_offset = Vector2(0, 5.01)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_am2aq"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h1pln"]
 content_margin_left = 10.0
 content_margin_top = 15.0
 content_margin_right = 10.0
 content_margin_bottom = 0.0
-bg_color = Color(0.16606972, 0.19702041, 0.20826784, 1)
+bg_color = Color(0.168, 0.1988, 0.21, 0.627451)
+border_width_top = 20
 border_color = Color(0.3665946, 0.3665946, 0.36659458, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 corner_detail = 1
 shadow_color = Color(0, 0, 0, 0.49411765)
+shadow_size = 10
+shadow_offset = Vector2(0, 5.01)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ypwix"]
+content_margin_left = 10.0
+content_margin_top = 15.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1856, 0.29, 0.23258, 1)
+border_width_top = 20
+border_color = Color(0.2849, 0.37, 0.323195, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 1
+shadow_color = Color(0, 0, 0, 0.49411765)
+shadow_size = 10
+shadow_offset = Vector2(0, 5.01)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i582v"]
+content_margin_left = 10.0
+content_margin_top = 15.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+bg_color = Color(0.42352942, 0.26666668, 0.18431373, 1)
+border_width_top = 20
+border_color = Color(0.48, 0.36144, 0.2976, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 1
+shadow_color = Color(0, 0, 0, 0.49411765)
+shadow_size = 10
+shadow_offset = Vector2(0, 5.01)
 
 [node name="RailmapMenu" type="Control" unique_id=785803109 node_paths=PackedStringArray("factory_button", "junkyard_button", "wastes_button", "factory_panel", "junkyard_panel", "wastes_panel")]
 layout_mode = 3
@@ -157,36 +201,70 @@ custom_minimum_size = Vector2(0, 350)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_hover_pressed_color = Color(0.4627451, 0.4627451, 0.4627451, 1)
-theme_override_font_sizes/font_size = 130
-theme_override_styles/normal = SubResource("StyleBoxFlat_v4qmk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_nc0ha")
-theme_override_styles/hover = SubResource("StyleBoxFlat_v4qmk")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_am2aq")
-text = "Factory"
+theme_override_font_sizes/font_size = 140
+theme_override_styles/normal = SubResource("StyleBoxFlat_y3tn0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_08ew4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_y3tn0")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_h1pln")
+text = "FACTORY"
+
+[node name="LockPng" type="TextureRect" parent="ColorRect/MarginContainer/VBoxContainer2/PanelContainer/BiomeButtons/FactoryButton" unique_id=152304231]
+visible = false
+modulate = Color(1, 1, 1, 0.11764706)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = 40.0
+offset_right = -27.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_y3tn0")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="ScrapyardButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer2/PanelContainer/BiomeButtons" unique_id=1078319801]
 custom_minimum_size = Vector2(0, 350)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_hover_pressed_color = Color(0.4627451, 0.4627451, 0.4627451, 1)
-theme_override_font_sizes/font_size = 130
-theme_override_styles/normal = SubResource("StyleBoxFlat_v4qmk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_nc0ha")
-theme_override_styles/hover = SubResource("StyleBoxFlat_v4qmk")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_am2aq")
-text = "Scrapyard"
+theme_override_font_sizes/font_size = 140
+theme_override_styles/normal = SubResource("StyleBoxFlat_ypwix")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_08ew4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ypwix")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_h1pln")
+text = "SCRAPYARD"
+
+[node name="LockPng" type="TextureRect" parent="ColorRect/MarginContainer/VBoxContainer2/PanelContainer/BiomeButtons/ScrapyardButton" unique_id=753586823]
+visible = false
+modulate = Color(1, 1, 1, 0.11764706)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = 40.0
+offset_right = -27.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_y3tn0")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="WastesButton" type="Button" parent="ColorRect/MarginContainer/VBoxContainer2/PanelContainer/BiomeButtons" unique_id=472258507]
 custom_minimum_size = Vector2(0, 350)
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_hover_pressed_color = Color(0.4627451, 0.4627451, 0.4627451, 1)
-theme_override_font_sizes/font_size = 130
-theme_override_styles/normal = SubResource("StyleBoxFlat_v4qmk")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_nc0ha")
-theme_override_styles/hover = SubResource("StyleBoxFlat_v4qmk")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_am2aq")
-text = "Wastes"
+theme_override_font_sizes/font_size = 140
+theme_override_styles/normal = SubResource("StyleBoxFlat_i582v")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_08ew4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_i582v")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_h1pln")
+text = "WASTES"
 
 [node name="FactoryPanel" type="PanelContainer" parent="ColorRect/MarginContainer/VBoxContainer2/PanelContainer" unique_id=91686635 groups=["Biome Panels"]]
 visible = false

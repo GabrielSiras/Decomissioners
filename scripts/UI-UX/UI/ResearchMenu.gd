@@ -49,8 +49,8 @@ const UPGRADE_INFO := {
 	# Train
 	"Armor": "Increases the train's damage reduction.",
 	"Magnetism": "Increases the amount of metal salvaged from enemies.",
-	"Transmission": "Increases the amount of Energy per wagon.",
-	"Wagons": "Adds a new wagon to the train per point spent.",
+	"Transmission": "Increases the amount of energy the train generates. Each turret level uses 1 energy from the wagon it is built on.",
+	"Wagons": "Adds a new wagon to the train per point spent, each with 3 turret slots.",
 	# Skills
 	"Bombardment": "Improves the Bombardment skill.",
 	"Repair": "Improves the Repair skill.",

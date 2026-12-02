@@ -214,6 +214,7 @@ offset_bottom = 100.0
 metal_manager = NodePath(".")
 
 [node name="DefeatMenu" parent="HUD" unique_id=501164214 instance=ExtResource("13_katy8")]
+layer = 2
 
 [node name="SpeedLever" parent="HUD" unique_id=425152856 groups=["hide_on_end"] instance=ExtResource("14_2c17n")]
 ui_brake_vfx_scene = ExtResource("15_gwoqk")
@@ -388,6 +389,7 @@ speed_lever = NodePath("../../HUD/SpeedLever")
 progress_bar = NodePath("../../HUD/TrainProgressBar")
 destination_node = NodePath("../../DestinationPoint")
 metal_capacity = 5000
+starting_metal = 100
 level_spawner = NodePath("../../EnemySpawner")
 pre_game_controller = NodePath("../../PreGame")
 checkpoint_sfx = Array[AudioStream]([])

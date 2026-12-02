@@ -45,6 +45,7 @@ func _apply_locks() -> void:
 		var b: BaseButton = map[id]
 		if b and not GameProgress.is_unlocked(id):
 			b.disabled = true
+			b.get_child(0).visible = true
 
 func _go_to(scene_path: String) -> void:
 	if is_changing:
@@ -65,6 +66,7 @@ func _go_to(scene_path: String) -> void:
 	await start_timer.timeout
 
 	get_tree().paused = false
+	CheckpointManager.clear()
 	get_tree().change_scene_to_file(scene_path)
 
 func _set_buttons_disabled(value: bool) -> void:
