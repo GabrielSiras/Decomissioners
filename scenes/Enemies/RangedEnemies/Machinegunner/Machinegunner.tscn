@@ -12,23 +12,23 @@ radius = 0.5253906
 collision_mask = 10
 script = ExtResource("2_1xbr2")
 shoulder_x_offset = 4.5
-catch_up_speed_bonus = 12.0
+catch_up_speed_bonus = 10.0
 catch_up_min_bonus = 0.0
 full_speed_reference = 8.0
 x_follow_smoothness = 6.0
 z_follow_smoothness = 4.0
-chase_speed_factor_at_max = 0.92
+chase_speed_factor_at_max = 0.95
 attack_distance_threshold = 2.5
 stop_attack_distance_threshold = 4.0
 rotation_speed = 12.0
 mesh_y_offset_deg = 0.0
 ground_y = 0.5
 attack_cooldown = 0.2
-ranged_damage = 4
+ranged_damage = 3
 max_health = 120
 current_armor = 0
 speed = 2.0
-metal_reward = 15
+metal_reward = 10
 
 [node name="CollisionShape3D" parent="." index="0" unique_id=1838556396]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58809996, -0.14689255)

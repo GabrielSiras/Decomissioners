@@ -72,14 +72,17 @@ const SUPER_ATK_SPEED  := [1.2, 1.35, 1.5]
 const SUPER_DAMAGE_MULT := [1.1, 1.2, 1.3]
 
 const REPAIR_HEAL     := [400, 550, 700]
-const REPAIR_COST     := [50, 45, 40]
+const REPAIR_COST     := [40, 35, 30]
 const REPAIR_COOLDOWN := [22.0, 20.0 , 18.0]
 
 func level(key: String) -> int:
 	return upgrades[key]["Level"]
 
 func pick(arr: Array, key: String) -> float:
-	return arr[clampi(upgrades[key]["Level"]-1, 0, arr.size() - 1)]
+	if upgrades.keys().find(key) > 4:
+		return arr[clampi(upgrades[key]["Level"]-1, 0, arr.size() - 1)]
+	else:
+		return arr[clampi(upgrades[key]["Level"], 0, arr.size() - 1)]
 
 func add_research_points(n: int) -> void:
 	research_points += n

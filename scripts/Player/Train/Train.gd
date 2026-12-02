@@ -665,6 +665,8 @@ func brake_at_gate() -> void:
 		get_tree().call_group("spawned_enemies", "die")
 
 		current_gate_index += 1
+		
+		level_spawner.current_phase_index += 1
 		level_spawner.set_phase(level_spawner.current_phase_index)
 		
 		if current_gate_index < level_gates.size():

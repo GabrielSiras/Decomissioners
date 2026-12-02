@@ -3,7 +3,7 @@ extends Node3D
 
 signal skill_finished
 
-@export var stream_duration: float = 5.0 #aqui douglas <<
+@export var stream_duration: float = 3.5 #aqui douglas <<
 @export var tail_time: float = 3.0 
 
 var is_running: bool = false
