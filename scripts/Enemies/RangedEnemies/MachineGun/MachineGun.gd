@@ -162,7 +162,7 @@ func shoot_at_target() -> void:
 
 	var active_target = _get_active_target()
 	if is_instance_valid(active_target) and proj.has_method("setup"):
-		proj.setup(active_target, ranged_damage)
+		proj.setup(active_target, ranged_damage,self)
 
 func _exit_tree() -> void:
 	if is_instance_valid(current_target_node) and current_target_node.has_method("release_slot"):

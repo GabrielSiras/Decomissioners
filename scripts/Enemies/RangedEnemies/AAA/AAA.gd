@@ -70,7 +70,7 @@ func _spawn_projectile_at(spawn_muzzle: Marker3D) -> void:
 		projectile.global_position = global_position
 	
 	if projectile.has_method("setup"):
-		projectile.setup(target, ranged_damage)
+		projectile.setup(target, ranged_damage,self)
 
 func _get_closest_target() -> Node3D:
 	var possible_targets = get_tree().get_nodes_in_group("player_targets")

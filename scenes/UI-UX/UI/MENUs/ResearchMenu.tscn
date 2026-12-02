@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://d4h6x21lr5u3s" path="res://assets/Icons/Gun.png" id="14_h1l8f"]
 [ext_resource type="Texture2D" uid="uid://bhqn54f6qg577" path="res://assets/Icons/Art.png" id="15_ycjfj"]
 [ext_resource type="Texture2D" uid="uid://ct4xfmlm2dtrr" path="res://assets/Icons/Blast.png" id="16_5upic"]
+[ext_resource type="Texture2D" uid="uid://8rgwnmawuckv" path="res://assets/Textures/lock-128.png" id="17_hv1uh"]
 [ext_resource type="Texture2D" uid="uid://c17h6xvrchaof" path="res://assets/Icons/Inc.png" id="17_q47jx"]
 [ext_resource type="FontFile" uid="uid://doiekhxatgbyw" path="res://assets/UI/fonts/roboto/Roboto-Regular.ttf" id="21_8fihh"]
 [ext_resource type="AudioStream" uid="uid://b0q2qb2g6dnak" path="res://assets/audios/Musics/MainMenu/background-main-menu.mp3" id="26_mkvk5"]
@@ -100,7 +101,7 @@ shadow_size = 10
 shadow_offset = Vector2(0, 5.01)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mkvk5"]
-bg_color = Color(1, 0.28235295, 0.14117648, 1)
+bg_color = Color(8.567274e-06, 0.7761878, 0.4881633, 1)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -752,25 +753,21 @@ script = ExtResource("2_7buhx")
 upgrade_key = "Supercharge"
 sample_socket = NodePath("../VBoxContainer/HBoxContainer/SuperchargeSocket1")
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer/Supercharge/SuperchargeButton" unique_id=76758367]
-visible = false
+[node name="LockPng" type="TextureRect" parent="MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer/Supercharge/SuperchargeButton" unique_id=1299248582]
+modulate = Color(1, 1, 1, 0.17254902)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -30.5
-offset_right = 45.0
-offset_bottom = 30.5
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = 40.0
+offset_right = -27.0
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 40
-text = "OUT
-OF ORDER"
-horizontal_alignment = 1
-vertical_alignment = 1
+texture = ExtResource("17_hv1uh")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Pitch" type="PanelContainer" parent="MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer" unique_id=774342520]
 custom_minimum_size = Vector2(100, 0)
@@ -841,25 +838,21 @@ script = ExtResource("2_7buhx")
 upgrade_key = "Pitch"
 sample_socket = NodePath("../VBoxContainer/HBoxContainer/PitchSocket1")
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer/Pitch/PitchButton" unique_id=464992779]
-visible = false
+[node name="LockPng" type="TextureRect" parent="MarginContainer/VBoxContainer/SkillUpgrades/Panel/GridContainer/Pitch/PitchButton" unique_id=41407589]
+modulate = Color(1, 1, 1, 0.17254902)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -30.5
-offset_right = 45.0
-offset_bottom = 30.5
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = 40.0
+offset_right = -27.0
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 40
-text = "OUT
-OF ORDER"
-horizontal_alignment = 1
-vertical_alignment = 1
+texture = ExtResource("17_hv1uh")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="TurretUpgrades" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1960962126]
 custom_minimum_size = Vector2(0, 260)
@@ -1088,25 +1081,21 @@ script = ExtResource("2_7buhx")
 upgrade_key = "Blast"
 sample_socket = NodePath("../VBoxContainer/HBoxContainer/BlastSocket1")
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer/Blast/BlastButton" unique_id=106529718]
-visible = false
+[node name="LockPng" type="TextureRect" parent="MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer/Blast/BlastButton" unique_id=1322406330]
+modulate = Color(1, 1, 1, 0.17254902)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -30.5
-offset_right = 45.0
-offset_bottom = 30.5
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = 40.0
+offset_right = -27.0
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 40
-text = "OUT
-OF ORDER"
-horizontal_alignment = 1
-vertical_alignment = 1
+texture = ExtResource("17_hv1uh")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Incendiary" type="PanelContainer" parent="MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer" unique_id=210748847]
 custom_minimum_size = Vector2(100, 0)
@@ -1177,25 +1166,21 @@ script = ExtResource("2_7buhx")
 upgrade_key = "Incendiary"
 sample_socket = NodePath("../VBoxContainer/HBoxContainer/IncendiarySocket1")
 
-[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer/Incendiary/IncendiaryButton" unique_id=1005123189]
-visible = false
+[node name="LockPng" type="TextureRect" parent="MarginContainer/VBoxContainer/TurretUpgrades/Panel/GridContainer/Incendiary/IncendiaryButton" unique_id=726595541]
+modulate = Color(1, 1, 1, 0.17254902)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -45.0
-offset_top = -30.5
-offset_right = 45.0
-offset_bottom = 30.5
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 27.0
+offset_top = 40.0
+offset_right = -27.0
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 40
-text = "OUT
-OF ORDER"
-horizontal_alignment = 1
-vertical_alignment = 1
+texture = ExtResource("17_hv1uh")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=917428426]
 layout_mode = 2

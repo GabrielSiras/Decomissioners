@@ -73,10 +73,14 @@ func _ready() -> void:
 	
 	if GameProgress.is_unlocked("level02"):
 		supercharge_button.disabled = false
+		supercharge_button.get_child(0).visible = false
 		blast_button.disabled = false
+		blast_button.get_child(0).visible = false
 	if GameProgress.is_unlocked("level03"):
 		pitch_button.disabled = false
+		pitch_button.get_child(0).visible = false
 		incendiary_button.disabled = false
+		incendiary_button.get_child(0).visible = false
 		
 
 	get_tree().paused = false

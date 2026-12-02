@@ -9,14 +9,11 @@
 [ext_resource type="PackedScene" uid="uid://b4skynkois6f4" path="res://scenes/Terrain/Gate.tscn" id="4_61vg1"]
 [ext_resource type="PackedScene" uid="uid://ctyvfr2vuoihj" path="res://scenes/Enemies/RangedEnemies/AAA/AAA.tscn" id="5_1q17i"]
 [ext_resource type="PackedScene" uid="uid://dtoiyc323yjph" path="res://scenes/Terrain/Chunks/Desolation/Desolation1.tscn" id="5_6vom8"]
-[ext_resource type="Script" uid="uid://chglphm85ewn7" path="res://scripts/Enemies/SpawnPhase.gd" id="6_47wbm"]
+[ext_resource type="Resource" uid="uid://befab05gifky0" path="res://data/factory_spawn_config.tres" id="6_7emvv"]
 [ext_resource type="PackedScene" uid="uid://bryue4otwuemu" path="res://scenes/Terrain/Chunks/Desolation/Desolation2.tscn" id="6_l2pxb"]
 [ext_resource type="PackedScene" uid="uid://bhcxxqqp3c2pf" path="res://scenes/Terrain/Chunks/ScrapYard/ScrapYard1.tscn" id="7_6df7p"]
-[ext_resource type="Script" uid="uid://b50kb6ke0c27l" path="res://scripts/Enemies/SpawnEntry.gd" id="7_cqygm"]
-[ext_resource type="PackedScene" uid="uid://ckjdl2ahbor33" path="res://scenes/Enemies/RangedEnemies/FighterJet/FighterJet.tscn" id="8_3jeob"]
 [ext_resource type="PackedScene" uid="uid://clo1skfkq2gfr" path="res://scenes/Terrain/Chunks/ScrapYard/ScrapYard2.tscn" id="8_61vg1"]
 [ext_resource type="PackedScene" uid="uid://dks1v21r0m6w6" path="res://scenes/Terrain/Chunks/Factory/Factory1.tscn" id="9_58yvn"]
-[ext_resource type="Script" uid="uid://ct7j7u2b66eba" path="res://scripts/Enemies/SpawnConfig.gd" id="9_fcugw"]
 [ext_resource type="PackedScene" uid="uid://knbsvydvyrn3" path="res://scenes/Terrain/Chunks/Factory/Factory2.tscn" id="10_kkqei"]
 [ext_resource type="Script" uid="uid://bqljmeua3bmn" path="res://scripts/UI-UX/UI/OverlayButton.gd" id="11_7emvv"]
 [ext_resource type="PackedScene" uid="uid://0kx187tvp3xu" path="res://scenes/Terrain/Chunks/Factory/Factory3.tscn" id="11_l2pxb"]
@@ -58,25 +55,6 @@
 [sub_resource type="Environment" id="Environment_7emvv"]
 background_mode = 2
 adjustment_enabled = true
-
-[sub_resource type="Resource" id="Resource_3nbrh"]
-script = ExtResource("7_cqygm")
-scene = ExtResource("8_3jeob")
-mode = 2
-use_lane = false
-metadata/_custom_type_script = "uid://b50kb6ke0c27l"
-
-[sub_resource type="Resource" id="Resource_ic23h"]
-script = ExtResource("6_47wbm")
-phase_name = "test"
-spawn_interval = 10.0
-entries = Array[ExtResource("7_cqygm")]([SubResource("Resource_3nbrh")])
-metadata/_custom_type_script = "uid://chglphm85ewn7"
-
-[sub_resource type="Resource" id="Resource_cga4l"]
-script = ExtResource("9_fcugw")
-phases = Array[ExtResource("6_47wbm")]([SubResource("Resource_ic23h")])
-metadata/_custom_type_script = "uid://ct7j7u2b66eba"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7emvv"]
 content_margin_left = 10.0
@@ -212,7 +190,7 @@ light_energy = 0.2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6493196, 1.251749, 0.36621284)
 terrain_manager = NodePath("../TerrainManager")
 main_target = NodePath("../Player/TrainHead")
-config = SubResource("Resource_cga4l")
+config = ExtResource("6_7emvv")
 cumulative = false
 
 [node name="DestinationPoint" type="Marker3D" parent="." unique_id=949491284]

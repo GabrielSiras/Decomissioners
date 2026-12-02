@@ -80,4 +80,4 @@ func shoot_at_target() -> void:
 			projectile.global_position = global_position
 		
 		if projectile.has_method("setup"):
-			projectile.setup(target, ranged_damage)
+			projectile.setup(target, ranged_damage,self)
