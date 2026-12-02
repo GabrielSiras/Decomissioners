@@ -23,13 +23,16 @@ func _ready() -> void:
 			child.emitting = true
 	
 	await get_tree().create_timer(lifetime).timeout
-	queue_free()
+	if is_inside_tree():
+		cancelled.emit()
+		queue_free()
 
 func _unhandled_input(event: InputEvent) -> void:
 	var is_touch = event is InputEventScreenTouch and event.pressed
 	var is_click = event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed
 
 	if is_touch or is_click:
+		get_viewport().set_input_as_handled()
 		var touch_pos: Vector2 = event.position
 		var ground_pos: Vector3 = _get_touch_ground_position(touch_pos)
 

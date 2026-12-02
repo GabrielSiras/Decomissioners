@@ -9,21 +9,20 @@ var original_button_text: String = ""
 func _ready() -> void:
 	super._ready()
 	original_button_text = text
+	
 	repair_skill = repair_skill_scene.instantiate() as RepairSkill
 	add_child(repair_skill)
+	
 	cooldown_time = repair_skill.get_cooldown()
 	cooldown_timer.wait_time = cooldown_time
 	cooldown_timer.one_shot = true
+	
 	repair_skill.skill_executed.connect(_on_skill_executed)
+	repair_skill.cancelled.connect(reset_toggle)
 	
 	cost_label.text = str(repair_skill.get_cost())
 
 func _process(_delta: float) -> void:
-	#if repair_skill.get_cost() > MetalManager.total_metal:
-		#disabled = true
-	#elif cooldown_timer.paused == true:
-		#disabled = false
-		
 	if not cooldown_timer.is_stopped():
 		text = "%.1fs" % cooldown_timer.time_left
 
@@ -32,9 +31,13 @@ func _use_skill() -> bool:
 	return false
 
 func _on_skill_executed() -> void:
+	reset_toggle()
+	is_on_cooldown = true
 	disabled = true
 	cooldown_timer.start(repair_skill.get_cooldown())
 
 func _on_cooldown_finished() -> void:
+	is_on_cooldown = false
 	disabled = false
+	reset_toggle()
 	text = original_button_text

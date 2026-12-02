@@ -1,6 +1,9 @@
 class_name SuperchargeSkill
 extends Node
 
+signal skill_executed
+signal cancelled
+
 @export_category("Atributos da Sobrecarga")
 @export var damage_multiplier: float = 1.5
 @export var attack_speed_multiplier: float = 1.8
@@ -21,8 +24,7 @@ extends Node
 var is_targeting: bool = false
 var is_on_cooldown: bool = false
 var _last_sound: AudioStream
-
-signal skill_executed
+var _prev_building_ui_filter: Control.MouseFilter = Control.MOUSE_FILTER_STOP
 
 func _ready() -> void:
 	if is_instance_valid(sfx_player):
@@ -32,6 +34,7 @@ func activate_skill_targeting() -> void:
 	is_targeting = true
 	
 	if is_instance_valid(building_ui):
+		_prev_building_ui_filter = building_ui.mouse_filter
 		building_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -40,6 +43,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 		_cancel_targeting()
+		cancelled.emit()
 		get_viewport().set_input_as_handled()
 		return
 
@@ -106,19 +110,17 @@ func _raycast_select_wagon(screen_pos: Vector2) -> Node3D:
 	return null
 
 func _apply_supercharge_on_wagon(target: Node3D) -> bool:
-	var spd: float = UpgradeManager.pick(UpgradeManager.SUPER_ATK_SPEED, "Supercharge")
-	var dur: float = UpgradeManager.pick(UpgradeManager.SUPER_DURATION, "Supercharge")
-	var dmg: float = UpgradeManager.pick(UpgradeManager.SUPER_DAMAGE_MULT, "Supercharge")
-	target.apply_supercharge_to_turrets(dmg, spd, dur)
 	if not is_instance_valid(target):
 		return false
 
-	if target.has_method("has_any_turret"):
-		if not target.has_any_turret():
-			return false
+	if target.has_method("has_any_turret") and not target.has_any_turret():
+		return false
 
 	if target.has_method("apply_supercharge_to_turrets"):
-		target.apply_supercharge_to_turrets(damage_multiplier, attack_speed_multiplier, duration)
+		var spd: float = UpgradeManager.pick(UpgradeManager.SUPER_ATK_SPEED, "Supercharge")
+		var dur: float = UpgradeManager.pick(UpgradeManager.SUPER_DURATION, "Supercharge")
+		var dmg: float = UpgradeManager.pick(UpgradeManager.SUPER_DAMAGE_MULT, "Supercharge")
+		target.apply_supercharge_to_turrets(dmg, spd, dur)
 		return true
 
 	return false
@@ -127,7 +129,7 @@ func _cancel_targeting() -> void:
 	is_targeting = false
 	
 	if is_instance_valid(building_ui):
-		building_ui.mouse_filter = Control.MOUSE_FILTER_STOP
+		building_ui.mouse_filter = _prev_building_ui_filter
 
 func _start_cooldown() -> void:
 	is_on_cooldown = true

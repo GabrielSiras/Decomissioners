@@ -5,6 +5,7 @@ extends SkillBase
 
 var supercharge_skill: SuperchargeSkill
 var original_button_text: String = ""
+
 func _ready() -> void:
 	super._ready()
 	
@@ -21,6 +22,8 @@ func _ready() -> void:
 		
 		if supercharge_skill.has_signal("skill_executed"):
 			supercharge_skill.skill_executed.connect(_on_skill_executed)
+		if supercharge_skill.has_signal("cancelled"):
+			supercharge_skill.cancelled.connect(reset_toggle)
 
 func _process(_delta: float) -> void:
 	if not cooldown_timer.is_stopped():
@@ -29,17 +32,20 @@ func _process(_delta: float) -> void:
 func _use_skill() -> bool:
 	if not is_instance_valid(supercharge_skill):
 		print("⚠️ Referência para SuperchargeSkill não encontrada!")
+		reset_toggle()
 		return false
 	
 	supercharge_skill.activate_skill_targeting()
 	return false
 
 func _on_skill_executed() -> void:
+	reset_toggle()
 	_start_cooldown()
 
 func _on_cooldown_finished() -> void:
 	is_on_cooldown = false
 	disabled = false
+	reset_toggle()
 	text = original_button_text
 	
 func _unlock_skill() -> void:

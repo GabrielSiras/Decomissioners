@@ -31,6 +31,7 @@ func get_cooldown() -> float:
 func activate_skill_targeting() -> void:
 	if MetalManager.get_metal() < get_cost():
 		print("Metal insuficiente para Repair")
+		cancelled.emit()
 		return
 	train = get_tree().get_first_node_in_group("player_base")
 	targeting = true

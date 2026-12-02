@@ -8,7 +8,6 @@ extends Button
 var is_on_cooldown: bool = false
 
 func _ready() -> void:
-	
 	add_to_group("skill_buttons")
 	cooldown_timer.one_shot = true
 	cooldown_timer.wait_time = cooldown_time
@@ -23,6 +22,7 @@ func _process(_delta: float) -> void:
 
 func _on_pressed() -> void:
 	if is_on_cooldown:
+		set_pressed_no_signal(false)
 		return
 	
 	if _use_skill():
@@ -32,6 +32,7 @@ func _use_skill() -> bool:
 	return false
 
 func _start_cooldown() -> void:
+	set_pressed_no_signal(false)
 	is_on_cooldown = true
 	disabled = true
 	cooldown_timer.start()
@@ -39,7 +40,11 @@ func _start_cooldown() -> void:
 func _on_cooldown_finished() -> void:
 	is_on_cooldown = false
 	disabled = false
+	set_pressed_no_signal(false)
 	text = name
+
+func reset_toggle() -> void:
+	set_pressed_no_signal(false)
 
 func _update_cooldown_ui(time_left: float) -> void:
 	text = "%.1fs" % time_left

@@ -19,6 +19,7 @@ func _process(_delta: float) -> void:
 
 func _on_pressed() -> void:
 	if not cooldown_timer.is_stopped() or active_bombardment != null:
+		reset_toggle()
 		return
 
 	if bombardment_scene:
@@ -26,16 +27,23 @@ func _on_pressed() -> void:
 		active_bombardment.executed.connect(_on_skill_executed)
 		active_bombardment.cancelled.connect(_on_skill_cancelled)
 		get_tree().root.add_child(active_bombardment)
+	else:
+		reset_toggle()
 
 func _on_skill_executed() -> void:
 	active_bombardment = null
+	reset_toggle()
+	is_on_cooldown = true
 	disabled = true
 	cooldown_timer.start()
 	skill_sound.play()
 
 func _on_skill_cancelled() -> void:
 	active_bombardment = null
+	reset_toggle()
 
 func _on_cooldown_finished() -> void:
+	is_on_cooldown = false
 	disabled = false
+	reset_toggle()
 	text = original_button_text
